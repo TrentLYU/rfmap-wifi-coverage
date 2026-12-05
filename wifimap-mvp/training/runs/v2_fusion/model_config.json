@@ -1,0 +1,27 @@
+{
+  "arch": "unet",
+  "in_channels": 9,
+  "base": 16,
+  "grid": 64,
+  "channels": [
+    "room_mask",
+    "boundary_map",
+    "ap_map",
+    "distance_to_ap",
+    "sparse_rssi",
+    "measurement_mask",
+    "furniture_map",
+    "idw_prefill",
+    "physical_base"
+  ],
+  "residual": true,
+  "base_channel": 8,
+  "feature_fusion": true,
+  "l_shape": true,
+  "rssi_min": -95.0,
+  "rssi_max": -10.0,
+  "normalization": "(rssi - rssi_min) / (rssi_max - rssi_min)",
+  "grid_convention": "row 0 = y=0 (bottom); x grows right; room bbox normalized to grid",
+  "output_activation": "base + residual (no sigmoid)",
+  "trained_with": "synthetic scenes + L-shape"
+}

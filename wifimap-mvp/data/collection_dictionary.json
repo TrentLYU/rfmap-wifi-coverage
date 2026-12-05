@@ -1,0 +1,49 @@
+{
+  "version": "v1",
+  "date": "2026-12-05",
+  "purpose": "cross-room and AP-position data collection for WiFiMap",
+  "minimum_pilot": {
+    "new_rooms": 3,
+    "ap_positions_per_room": 2,
+    "points_per_ap_position": 30,
+    "shared_anchors_per_room": 20,
+    "readings_per_point": 3,
+    "target_weak_signal_dbm": -55
+  },
+  "required_fields": {
+    "room": ["room_id", "floorplan_version", "floorplan_file", "width_m", "depth_m", "outline_xy_m", "origin", "x_axis", "axis_status"],
+    "ap": ["ap_id", "ap_position_id", "ap_x_m", "ap_y_m", "ap_status", "band", "device_model"],
+    "session": ["session_id", "timestamp_start", "timestamp_end", "device_model", "device_orientation", "device_height_m", "tool"],
+    "point": ["point_id", "session_id", "ap_position_id", "x_m", "y_m", "timestamp", "rssi_raw_dbm", "rssi_median_dbm", "missed"]
+  },
+  "optional_fields": {
+    "room": ["wall_material", "notes"],
+    "ap": ["ap_z_m", "channel", "bandwidth_mhz", "tx_power_dbm", "tx_power_mode"],
+    "session": ["operator"],
+    "point": ["z_m", "wall_between", "door_state", "furniture_block", "crowd_level", "notes"]
+  },
+  "units": {
+    "width_m": "meter",
+    "depth_m": "meter",
+    "x_m": "meter",
+    "y_m": "meter",
+    "z_m": "meter",
+    "rssi": "dBm",
+    "tx_power": "dBm"
+  },
+  "enums": {
+    "origin": ["bottom_left"],
+    "x_axis": ["right", "left"],
+    "axis_status": ["verified", "assumed"],
+    "ap_status": ["verified", "assumed"],
+    "device_orientation": ["portrait", "landscape"],
+    "door_state": ["open", "closed", "unknown"],
+    "crowd_level": ["low", "medium", "high", "unknown"]
+  },
+  "split_rules": {
+    "room_level": "held-out room labels are invisible during training, tuning and model selection",
+    "ap_level": "leave-one-AP-position-out inside the same room",
+    "repeat_grouping": "all readings of one point_id stay in the same split",
+    "test_time_calibration": "only the K visible RSSI values and floorplan/AP geometry"
+  }
+}

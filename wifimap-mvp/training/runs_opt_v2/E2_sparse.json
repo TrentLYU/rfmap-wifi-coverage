@@ -1,0 +1,378 @@
+{
+  "data_dir": "C:\\Users\\11460\\Documents\\deepseek-harness\\default-workspace\\wifimap_dec\\data\\processed\\batches",
+  "v1_checkpoint": "C:\\Users\\11460\\Desktop\\WiFi覆盖图以及户型探测\\WiFiMap_MVP_v0.1\\WiFiMap_MVP\\training\\runs\\v1\\best_model.pth",
+  "sparse_checkpoint": "training/runs/sparse3_8_e100/best_model.pth",
+  "ks": [
+    3,
+    5,
+    8
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "batches": {
+    "room1_batch1": {
+      "points": 140,
+      "k": {
+        "3": {
+          "v1": {
+            "mae_db": 3.775,
+            "rmse_db": 4.7536,
+            "bin_accuracy": 0.6208,
+            "ordinal_mae": 0.3792,
+            "two_step_rate": 0.0,
+            "mae_db_std": 0.3997
+          },
+          "sparse": {
+            "mae_db": 4.1226,
+            "rmse_db": 5.0529,
+            "bin_accuracy": 0.5503,
+            "ordinal_mae": 0.4497,
+            "two_step_rate": 0.0,
+            "mae_db_std": 0.0358
+          },
+          "idw": {
+            "mae_db": 2.9889,
+            "rmse_db": 4.3252,
+            "bin_accuracy": 0.8091,
+            "ordinal_mae": 0.1909,
+            "two_step_rate": 0.0,
+            "mae_db_std": 0.3227
+          },
+          "paired_sparse_minus_v1": 0.3476
+        },
+        "5": {
+          "v1": {
+            "mae_db": 3.6173,
+            "rmse_db": 4.6027,
+            "bin_accuracy": 0.6478,
+            "ordinal_mae": 0.3522,
+            "two_step_rate": 0.0,
+            "mae_db_std": 0.3476
+          },
+          "sparse": {
+            "mae_db": 4.1157,
+            "rmse_db": 5.0444,
+            "bin_accuracy": 0.5507,
+            "ordinal_mae": 0.4493,
+            "two_step_rate": 0.0,
+            "mae_db_std": 0.0477
+          },
+          "idw": {
+            "mae_db": 3.07,
+            "rmse_db": 4.4626,
+            "bin_accuracy": 0.8004,
+            "ordinal_mae": 0.2022,
+            "two_step_rate": 0.0026,
+            "mae_db_std": 0.6214
+          },
+          "paired_sparse_minus_v1": 0.4984
+        },
+        "8": {
+          "v1": {
+            "mae_db": 3.6016,
+            "rmse_db": 4.5963,
+            "bin_accuracy": 0.6644,
+            "ordinal_mae": 0.3356,
+            "two_step_rate": 0.0,
+            "mae_db_std": 0.4331
+          },
+          "sparse": {
+            "mae_db": 4.1119,
+            "rmse_db": 5.0359,
+            "bin_accuracy": 0.5508,
+            "ordinal_mae": 0.4492,
+            "two_step_rate": 0.0,
+            "mae_db_std": 0.0585
+          },
+          "idw": {
+            "mae_db": 2.815,
+            "rmse_db": 4.0638,
+            "bin_accuracy": 0.8246,
+            "ordinal_mae": 0.1761,
+            "two_step_rate": 0.0008,
+            "mae_db_std": 0.3959
+          },
+          "paired_sparse_minus_v1": 0.5104
+        }
+      }
+    },
+    "room1_batch2": {
+      "points": 42,
+      "k": {
+        "3": {
+          "v1": {
+            "mae_db": 5.9104,
+            "rmse_db": 7.7576,
+            "bin_accuracy": 0.4718,
+            "ordinal_mae": 0.5462,
+            "two_step_rate": 0.018,
+            "mae_db_std": 0.8943
+          },
+          "sparse": {
+            "mae_db": 7.9069,
+            "rmse_db": 9.2896,
+            "bin_accuracy": 0.3167,
+            "ordinal_mae": 0.7295,
+            "two_step_rate": 0.0462,
+            "mae_db_std": 0.1489
+          },
+          "idw": {
+            "mae_db": 4.4788,
+            "rmse_db": 6.668,
+            "bin_accuracy": 0.6539,
+            "ordinal_mae": 0.3564,
+            "two_step_rate": 0.0103,
+            "mae_db_std": 1.3858
+          },
+          "paired_sparse_minus_v1": 1.9965
+        },
+        "5": {
+          "v1": {
+            "mae_db": 5.4878,
+            "rmse_db": 7.3168,
+            "bin_accuracy": 0.5108,
+            "ordinal_mae": 0.4987,
+            "two_step_rate": 0.0095,
+            "mae_db_std": 0.8807
+          },
+          "sparse": {
+            "mae_db": 7.8691,
+            "rmse_db": 9.2217,
+            "bin_accuracy": 0.3162,
+            "ordinal_mae": 0.7311,
+            "two_step_rate": 0.0473,
+            "mae_db_std": 0.2889
+          },
+          "idw": {
+            "mae_db": 4.3991,
+            "rmse_db": 6.6298,
+            "bin_accuracy": 0.6892,
+            "ordinal_mae": 0.3122,
+            "two_step_rate": 0.0014,
+            "mae_db_std": 0.8483
+          },
+          "paired_sparse_minus_v1": 2.3813
+        },
+        "8": {
+          "v1": {
+            "mae_db": 4.6404,
+            "rmse_db": 6.6958,
+            "bin_accuracy": 0.625,
+            "ordinal_mae": 0.375,
+            "two_step_rate": 0.0,
+            "mae_db_std": 0.5924
+          },
+          "sparse": {
+            "mae_db": 7.8224,
+            "rmse_db": 9.2144,
+            "bin_accuracy": 0.3265,
+            "ordinal_mae": 0.7177,
+            "two_step_rate": 0.0441,
+            "mae_db_std": 0.378
+          },
+          "idw": {
+            "mae_db": 4.0218,
+            "rmse_db": 6.3187,
+            "bin_accuracy": 0.725,
+            "ordinal_mae": 0.275,
+            "two_step_rate": 0.0,
+            "mae_db_std": 0.4653
+          },
+          "paired_sparse_minus_v1": 3.182
+        }
+      }
+    },
+    "room1_batch3": {
+      "points": 42,
+      "k": {
+        "3": {
+          "v1": {
+            "mae_db": 5.725,
+            "rmse_db": 6.6004,
+            "bin_accuracy": 0.4103,
+            "ordinal_mae": 0.5897,
+            "two_step_rate": 0.0,
+            "mae_db_std": 1.11
+          },
+          "sparse": {
+            "mae_db": 6.7742,
+            "rmse_db": 7.5918,
+            "bin_accuracy": 0.3346,
+            "ordinal_mae": 0.6654,
+            "two_step_rate": 0.0,
+            "mae_db_std": 0.131
+          },
+          "idw": {
+            "mae_db": 3.3062,
+            "rmse_db": 4.7107,
+            "bin_accuracy": 0.8103,
+            "ordinal_mae": 0.1897,
+            "two_step_rate": 0.0,
+            "mae_db_std": 0.5395
+          },
+          "paired_sparse_minus_v1": 1.0492
+        },
+        "5": {
+          "v1": {
+            "mae_db": 5.2857,
+            "rmse_db": 6.0948,
+            "bin_accuracy": 0.4784,
+            "ordinal_mae": 0.5216,
+            "two_step_rate": 0.0,
+            "mae_db_std": 1.1079
+          },
+          "sparse": {
+            "mae_db": 6.7514,
+            "rmse_db": 7.5734,
+            "bin_accuracy": 0.3419,
+            "ordinal_mae": 0.6581,
+            "two_step_rate": 0.0,
+            "mae_db_std": 0.1852
+          },
+          "idw": {
+            "mae_db": 3.184,
+            "rmse_db": 4.6228,
+            "bin_accuracy": 0.8257,
+            "ordinal_mae": 0.1757,
+            "two_step_rate": 0.0014,
+            "mae_db_std": 0.4218
+          },
+          "paired_sparse_minus_v1": 1.4657
+        },
+        "8": {
+          "v1": {
+            "mae_db": 4.2816,
+            "rmse_db": 5.0082,
+            "bin_accuracy": 0.6706,
+            "ordinal_mae": 0.3294,
+            "two_step_rate": 0.0,
+            "mae_db_std": 0.7626
+          },
+          "sparse": {
+            "mae_db": 6.7755,
+            "rmse_db": 7.595,
+            "bin_accuracy": 0.3323,
+            "ordinal_mae": 0.6677,
+            "two_step_rate": 0.0,
+            "mae_db_std": 0.2626
+          },
+          "idw": {
+            "mae_db": 3.0906,
+            "rmse_db": 4.4262,
+            "bin_accuracy": 0.8147,
+            "ordinal_mae": 0.1882,
+            "two_step_rate": 0.0029,
+            "mae_db_std": 0.3983
+          },
+          "paired_sparse_minus_v1": 2.4938
+        }
+      }
+    },
+    "room2_batch1": {
+      "points": 23,
+      "k": {
+        "3": {
+          "v1": {
+            "mae_db": 5.2928,
+            "rmse_db": 6.78,
+            "bin_accuracy": 0.6275,
+            "ordinal_mae": 0.4075,
+            "two_step_rate": 0.035,
+            "mae_db_std": 0.413
+          },
+          "sparse": {
+            "mae_db": 5.9004,
+            "rmse_db": 6.9695,
+            "bin_accuracy": 0.5375,
+            "ordinal_mae": 0.4975,
+            "two_step_rate": 0.035,
+            "mae_db_std": 0.3234
+          },
+          "idw": {
+            "mae_db": 6.681,
+            "rmse_db": 8.4487,
+            "bin_accuracy": 0.4825,
+            "ordinal_mae": 0.555,
+            "two_step_rate": 0.0375,
+            "mae_db_std": 1.2917
+          },
+          "paired_sparse_minus_v1": 0.6077
+        },
+        "5": {
+          "v1": {
+            "mae_db": 5.264,
+            "rmse_db": 6.8121,
+            "bin_accuracy": 0.6222,
+            "ordinal_mae": 0.4083,
+            "two_step_rate": 0.0306,
+            "mae_db_std": 0.4996
+          },
+          "sparse": {
+            "mae_db": 5.8772,
+            "rmse_db": 6.9638,
+            "bin_accuracy": 0.55,
+            "ordinal_mae": 0.4861,
+            "two_step_rate": 0.0361,
+            "mae_db_std": 0.476
+          },
+          "idw": {
+            "mae_db": 6.128,
+            "rmse_db": 7.8477,
+            "bin_accuracy": 0.5056,
+            "ordinal_mae": 0.5305,
+            "two_step_rate": 0.0361,
+            "mae_db_std": 0.9338
+          },
+          "paired_sparse_minus_v1": 0.6131
+        },
+        "8": {
+          "v1": {
+            "mae_db": 5.1068,
+            "rmse_db": 6.619,
+            "bin_accuracy": 0.61,
+            "ordinal_mae": 0.42,
+            "two_step_rate": 0.03,
+            "mae_db_std": 0.5279
+          },
+          "sparse": {
+            "mae_db": 5.7553,
+            "rmse_db": 6.828,
+            "bin_accuracy": 0.5667,
+            "ordinal_mae": 0.47,
+            "two_step_rate": 0.0367,
+            "mae_db_std": 0.5917
+          },
+          "idw": {
+            "mae_db": 5.4767,
+            "rmse_db": 7.214,
+            "bin_accuracy": 0.56,
+            "ordinal_mae": 0.47,
+            "two_step_rate": 0.03,
+            "mae_db_std": 0.8122
+          },
+          "paired_sparse_minus_v1": 0.6485
+        }
+      }
+    }
+  }
+}

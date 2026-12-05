@@ -1,4 +1,58 @@
-# 室内 Wi-Fi 覆盖预测（RF Map）
+# WiFiMap / RF Map
+
+## 最新版：WiFiMap Static（浏览器端 IDW + U-Net）
+
+这是小组作业的**最新版**：把 WiFiMap MVP 做成了无需后端、打开即用的静态网页，并保留完整 FastAPI + Vue 版本。
+
+- **在线演示**：https://lucas-0507.github.io/rfmap-wifi-coverage/
+- **静态站目录**：[`wifimap-static/`](wifimap-static/)
+- **完整版目录**：[`wifimap-mvp/`](wifimap-mvp/)（FastAPI + Vue + SQLite + 服务端 U-Net）
+
+![WiFiMap Static](wifimap-static/screenshot.png)
+
+### 功能
+
+- 上传户型图和 CSV（`x,y,rssi`）；
+- 设置房间长/宽、AP 坐标、X 方向；
+- **IDW** 浏览器内插值；
+- **U-Net v2** 浏览器内 ONNX 推理（9 通道，物理底图 + 残差）；
+- 连续渐变热力图 + 五档图例（`≥45 / 35–45 / 25–35 / 15–25 / 0–15 dB`）；
+- 导出 PNG / CSV；
+- 无后端、无安装，GitHub Pages 直接打开。
+
+### 本地运行静态版
+
+```powershell
+cd wifimap-static
+python -m http.server 8088
+```
+
+打开 `http://127.0.0.1:8088/`；示例：`http://127.0.0.1:8088/?sample=1&model=unet`。
+
+### 完整版（FastAPI + Vue）
+
+```powershell
+cd wifimap-mvp/backend
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+cd wifimap-mvp/frontend
+npm install
+npm run dev
+```
+
+完整版支持项目/批次管理、户型标定、房间2 独立项目、U-Net 开关与五色图例。
+
+### U-Net 说明（重要）
+
+- 模型：`v2_fusion`，9 通道，物理底图 + 残差，训练数据为 1000 个合成/L 形场景、3–8 个点；
+- ONNX 与 PyTorch 输出最大差约 `1.8e-7`（归一化），约 `1.5e-5 dB`；
+- 静态版固定选最多 **8 个输入点**（最远点采样）；
+- **当前零样本 MAE 仍不如 IDW**，且跨房间/换 AP 未验证，所以 U-Net 只作实验模式，默认推荐 IDW；
+- 权重 SHA-256 见 [`wifimap-static/models/weights_sha256.json`](wifimap-static/models/weights_sha256.json)。
+
+---
+
+﻿## 历史版本：RF Map（v1–v3 + 巡测小车）
 
 从少量实测 RSSI 点出发，结合户型、路由器（AP）位置与可选家具几何，预测整间房的二维 Wi-Fi 信号覆盖图。
 
@@ -200,3 +254,4 @@ PG-MPR-UNet 在两种基础模型测试中均表现最好，并优于最强插�
 3. [第一版实验报告](outputs/RF覆盖预测实验报告.html)
 4. [实测数据与质量检查](outputs/实测RSSI数据说明.md)
 5. [小车完整巡测工程](hardware/grid_car/10_全图检测_顺序积木/)
+

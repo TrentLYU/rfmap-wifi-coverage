@@ -1,0 +1,126 @@
+{
+  "folds": [
+    {
+      "repeat": 0,
+      "n_input": 42,
+      "n_adapt": 69,
+      "n_outer": 29,
+      "idw42_mae": 2.2923,
+      "idw111_mae": 1.9309,
+      "residual_adapt_mae": 2.0498,
+      "plain_adapt_mae": 3.2021,
+      "idw42_bin_accuracy": 0.8621,
+      "idw111_bin_accuracy": 0.8621,
+      "residual_bin_accuracy": 0.8966,
+      "steps": 160,
+      "best_step": 60,
+      "initial_val_mae": 1.901,
+      "val_mae": 1.647,
+      "validation_mode": "random_inside_adapt_set"
+    },
+    {
+      "repeat": 1,
+      "n_input": 42,
+      "n_adapt": 69,
+      "n_outer": 29,
+      "idw42_mae": 1.8766,
+      "idw111_mae": 1.8945,
+      "residual_adapt_mae": 1.8766,
+      "plain_adapt_mae": 2.1514,
+      "idw42_bin_accuracy": 0.8966,
+      "idw111_bin_accuracy": 0.8966,
+      "residual_bin_accuracy": 0.8966,
+      "steps": 100,
+      "best_step": 0,
+      "initial_val_mae": 2.332,
+      "val_mae": 2.332,
+      "validation_mode": "random_inside_adapt_set"
+    },
+    {
+      "repeat": 2,
+      "n_input": 42,
+      "n_adapt": 69,
+      "n_outer": 29,
+      "idw42_mae": 1.9174,
+      "idw111_mae": 2.1499,
+      "residual_adapt_mae": 1.9174,
+      "plain_adapt_mae": 2.9457,
+      "idw42_bin_accuracy": 0.8621,
+      "idw111_bin_accuracy": 0.8276,
+      "residual_bin_accuracy": 0.8621,
+      "steps": 100,
+      "best_step": 0,
+      "initial_val_mae": 1.841,
+      "val_mae": 1.841,
+      "validation_mode": "random_inside_adapt_set"
+    },
+    {
+      "repeat": 3,
+      "n_input": 42,
+      "n_adapt": 69,
+      "n_outer": 29,
+      "idw42_mae": 1.992,
+      "idw111_mae": 2.1512,
+      "residual_adapt_mae": 1.992,
+      "plain_adapt_mae": 2.0077,
+      "idw42_bin_accuracy": 0.9655,
+      "idw111_bin_accuracy": 0.8966,
+      "residual_bin_accuracy": 0.9655,
+      "steps": 100,
+      "best_step": 0,
+      "initial_val_mae": 2.173,
+      "val_mae": 2.173,
+      "validation_mode": "random_inside_adapt_set"
+    },
+    {
+      "repeat": 4,
+      "n_input": 42,
+      "n_adapt": 69,
+      "n_outer": 29,
+      "idw42_mae": 2.3793,
+      "idw111_mae": 2.2939,
+      "residual_adapt_mae": 2.0823,
+      "plain_adapt_mae": 2.3431,
+      "idw42_bin_accuracy": 0.9655,
+      "idw111_bin_accuracy": 0.9655,
+      "residual_bin_accuracy": 0.9655,
+      "steps": 140,
+      "best_step": 40,
+      "initial_val_mae": 2.356,
+      "val_mae": 2.194,
+      "validation_mode": "random_inside_adapt_set"
+    }
+  ],
+  "config": {
+    "checkpoint": "C:\\Users\\11460\\Desktop\\WiFi覆盖图以及户型探测\\WiFiMap_MVP_v0.1\\WiFiMap_MVP\\training\\runs\\v1\\best_model.pth",
+    "data_dir": null,
+    "repeats": 5,
+    "steps": 300,
+    "lr": 0.001,
+    "out": "training\\runs_opt_v2\\E3_residual_corrected.json",
+    "fair_json": "training\\runs_opt_v2\\E3_fair_corrected.json"
+  },
+  "idw42_bin_accuracy": 0.9104,
+  "idw111_bin_accuracy": 0.8897,
+  "residual_bin_accuracy": 0.9173,
+  "idw42": {
+    "mae_db": 2.0915,
+    "mae_db_std": 0.2047
+  },
+  "idw111": {
+    "mae_db": 2.0841,
+    "mae_db_std": 0.1498
+  },
+  "residual_adapt": {
+    "mae_db": 1.9836,
+    "mae_db_std": 0.0775
+  },
+  "plain_adapt": {
+    "mae_db": 2.53,
+    "mae_db_std": 0.4638
+  },
+  "paired": {
+    "residual_minus_idw111": -0.1005,
+    "residual_minus_plain_adapt": -0.5464
+  }
+}

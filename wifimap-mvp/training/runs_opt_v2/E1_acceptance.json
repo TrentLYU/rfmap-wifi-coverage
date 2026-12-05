@@ -1,0 +1,62 @@
+{
+  "dev_bins": {
+    "room1_batch1": 3,
+    "room1_batch2": 3,
+    "room1_batch3": 3,
+    "room2_batch1": 3
+  },
+  "batches": {
+    "room1_batch1": {
+      "k": {
+        "3": {
+          "fixed_majority_bin": 3
+        },
+        "5": {
+          "fixed_majority_bin": 3
+        },
+        "8": {
+          "fixed_majority_bin": 3
+        }
+      }
+    },
+    "room1_batch2": {
+      "k": {
+        "3": {
+          "fixed_majority_bin": 3
+        },
+        "5": {
+          "fixed_majority_bin": 3
+        },
+        "8": {
+          "fixed_majority_bin": 3
+        }
+      }
+    },
+    "room1_batch3": {
+      "k": {
+        "3": {
+          "fixed_majority_bin": 3
+        },
+        "5": {
+          "fixed_majority_bin": 3
+        },
+        "8": {
+          "fixed_majority_bin": 3
+        }
+      }
+    },
+    "room2_batch1": {
+      "k": {
+        "3": {
+          "fixed_majority_bin": 3
+        },
+        "5": {
+          "fixed_majority_bin": 3
+        },
+        "8": {
+          "fixed_majority_bin": 3
+        }
+      }
+    }
+  }
+}

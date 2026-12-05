@@ -1,0 +1,353 @@
+{
+  "thresholds": [
+    -45.0,
+    -35.0,
+    -25.0,
+    -15.0
+  ],
+  "labels": [
+    ">=45 (weak)",
+    "35-45",
+    "25-35",
+    "15-25",
+    "0-15 (strong)"
+  ],
+  "batches": {
+    "room1_batch1": {
+      "support": [
+        641,
+        6807,
+        517,
+        115,
+        0
+      ],
+      "majority_accuracy": 0.8425,
+      "k": {
+        "3": {
+          "idw": {
+            "accuracy": 0.8084,
+            "ordinal_mae": 0.2055,
+            "two_step_rate": 0.0139
+          },
+          "blend": {
+            "accuracy": 0.773,
+            "ordinal_mae": 0.2314,
+            "two_step_rate": 0.0044
+          },
+          "v1": {
+            "accuracy": 0.5927,
+            "ordinal_mae": 0.4073,
+            "two_step_rate": 0.0
+          },
+          "v2": {
+            "accuracy": 0.5781,
+            "ordinal_mae": 0.4263,
+            "two_step_rate": 0.0044
+          }
+        },
+        "5": {
+          "idw": {
+            "accuracy": 0.8,
+            "ordinal_mae": 0.2159,
+            "two_step_rate": 0.0152
+          },
+          "blend": {
+            "accuracy": 0.7911,
+            "ordinal_mae": 0.2148,
+            "two_step_rate": 0.0059
+          },
+          "v1": {
+            "accuracy": 0.6196,
+            "ordinal_mae": 0.3804,
+            "two_step_rate": 0.0
+          },
+          "v2": {
+            "accuracy": 0.6574,
+            "ordinal_mae": 0.3437,
+            "two_step_rate": 0.0011
+          }
+        },
+        "8": {
+          "idw": {
+            "accuracy": 0.8231,
+            "ordinal_mae": 0.1886,
+            "two_step_rate": 0.0114
+          },
+          "blend": {
+            "accuracy": 0.8148,
+            "ordinal_mae": 0.1883,
+            "two_step_rate": 0.003
+          },
+          "v1": {
+            "accuracy": 0.6375,
+            "ordinal_mae": 0.3625,
+            "two_step_rate": 0.0
+          },
+          "v2": {
+            "accuracy": 0.6883,
+            "ordinal_mae": 0.3121,
+            "two_step_rate": 0.0004
+          }
+        }
+      },
+      "mean": {
+        "idw": 0.8105,
+        "blend": 0.793,
+        "v1": 0.6166,
+        "v2": 0.6413
+      }
+    },
+    "room1_batch2": {
+      "support": [
+        167,
+        1660,
+        320,
+        0,
+        53
+      ],
+      "majority_accuracy": 0.7545,
+      "k": {
+        "3": {
+          "idw": {
+            "accuracy": 0.6487,
+            "ordinal_mae": 0.4141,
+            "two_step_rate": 0.0397
+          },
+          "blend": {
+            "accuracy": 0.6462,
+            "ordinal_mae": 0.3974,
+            "two_step_rate": 0.0333
+          },
+          "v1": {
+            "accuracy": 0.4474,
+            "ordinal_mae": 0.6179,
+            "two_step_rate": 0.0654
+          },
+          "v2": {
+            "accuracy": 0.5897,
+            "ordinal_mae": 0.4846,
+            "two_step_rate": 0.0564
+          }
+        },
+        "5": {
+          "idw": {
+            "accuracy": 0.6865,
+            "ordinal_mae": 0.3689,
+            "two_step_rate": 0.0324
+          },
+          "blend": {
+            "accuracy": 0.6635,
+            "ordinal_mae": 0.3824,
+            "two_step_rate": 0.0324
+          },
+          "v1": {
+            "accuracy": 0.4878,
+            "ordinal_mae": 0.5662,
+            "two_step_rate": 0.0541
+          },
+          "v2": {
+            "accuracy": 0.6324,
+            "ordinal_mae": 0.4419,
+            "two_step_rate": 0.0541
+          }
+        },
+        "8": {
+          "idw": {
+            "accuracy": 0.7206,
+            "ordinal_mae": 0.3338,
+            "two_step_rate": 0.0324
+          },
+          "blend": {
+            "accuracy": 0.6926,
+            "ordinal_mae": 0.3544,
+            "two_step_rate": 0.0338
+          },
+          "v1": {
+            "accuracy": 0.6,
+            "ordinal_mae": 0.4471,
+            "two_step_rate": 0.0471
+          },
+          "v2": {
+            "accuracy": 0.6691,
+            "ordinal_mae": 0.4059,
+            "two_step_rate": 0.0559
+          }
+        }
+      },
+      "mean": {
+        "idw": 0.6853,
+        "blend": 0.6674,
+        "v1": 0.5117,
+        "v2": 0.6304
+      }
+    },
+    "room1_batch3": {
+      "support": [
+        47,
+        1831,
+        268,
+        54,
+        0
+      ],
+      "majority_accuracy": 0.8323,
+      "k": {
+        "3": {
+          "idw": {
+            "accuracy": 0.8064,
+            "ordinal_mae": 0.2167,
+            "two_step_rate": 0.0231
+          },
+          "blend": {
+            "accuracy": 0.8308,
+            "ordinal_mae": 0.1705,
+            "two_step_rate": 0.0013
+          },
+          "v1": {
+            "accuracy": 0.4103,
+            "ordinal_mae": 0.5897,
+            "two_step_rate": 0.0
+          },
+          "v2": {
+            "accuracy": 0.7231,
+            "ordinal_mae": 0.2872,
+            "two_step_rate": 0.0103
+          }
+        },
+        "5": {
+          "idw": {
+            "accuracy": 0.8189,
+            "ordinal_mae": 0.2054,
+            "two_step_rate": 0.0243
+          },
+          "blend": {
+            "accuracy": 0.8257,
+            "ordinal_mae": 0.177,
+            "two_step_rate": 0.0027
+          },
+          "v1": {
+            "accuracy": 0.4784,
+            "ordinal_mae": 0.5216,
+            "two_step_rate": 0.0
+          },
+          "v2": {
+            "accuracy": 0.7581,
+            "ordinal_mae": 0.25,
+            "two_step_rate": 0.0081
+          }
+        },
+        "8": {
+          "idw": {
+            "accuracy": 0.8088,
+            "ordinal_mae": 0.2132,
+            "two_step_rate": 0.0221
+          },
+          "blend": {
+            "accuracy": 0.8294,
+            "ordinal_mae": 0.1721,
+            "two_step_rate": 0.0015
+          },
+          "v1": {
+            "accuracy": 0.6706,
+            "ordinal_mae": 0.3294,
+            "two_step_rate": 0.0
+          },
+          "v2": {
+            "accuracy": 0.7809,
+            "ordinal_mae": 0.2191,
+            "two_step_rate": 0.0
+          }
+        }
+      },
+      "mean": {
+        "idw": 0.8114,
+        "blend": 0.8286,
+        "v1": 0.5198,
+        "v2": 0.754
+      }
+    },
+    "room2_batch1": {
+      "support": [
+        90,
+        559,
+        366,
+        0,
+        45
+      ],
+      "majority_accuracy": 0.5274,
+      "k": {
+        "3": {
+          "idw": {
+            "accuracy": 0.455,
+            "ordinal_mae": 0.6575,
+            "two_step_rate": 0.085
+          },
+          "blend": {
+            "accuracy": 0.51,
+            "ordinal_mae": 0.57,
+            "two_step_rate": 0.0725
+          },
+          "v1": {
+            "accuracy": 0.5375,
+            "ordinal_mae": 0.5775,
+            "two_step_rate": 0.115
+          },
+          "v2": {
+            "accuracy": 0.565,
+            "ordinal_mae": 0.5125,
+            "two_step_rate": 0.0775
+          }
+        },
+        "5": {
+          "idw": {
+            "accuracy": 0.4694,
+            "ordinal_mae": 0.6306,
+            "two_step_rate": 0.0806
+          },
+          "blend": {
+            "accuracy": 0.5611,
+            "ordinal_mae": 0.5083,
+            "two_step_rate": 0.0667
+          },
+          "v1": {
+            "accuracy": 0.5333,
+            "ordinal_mae": 0.5778,
+            "two_step_rate": 0.1111
+          },
+          "v2": {
+            "accuracy": 0.5806,
+            "ordinal_mae": 0.475,
+            "two_step_rate": 0.0556
+          }
+        },
+        "8": {
+          "idw": {
+            "accuracy": 0.53,
+            "ordinal_mae": 0.5533,
+            "two_step_rate": 0.0733
+          },
+          "blend": {
+            "accuracy": 0.5967,
+            "ordinal_mae": 0.4633,
+            "two_step_rate": 0.06
+          },
+          "v1": {
+            "accuracy": 0.52,
+            "ordinal_mae": 0.5867,
+            "two_step_rate": 0.1067
+          },
+          "v2": {
+            "accuracy": 0.5933,
+            "ordinal_mae": 0.4433,
+            "two_step_rate": 0.0367
+          }
+        }
+      },
+      "mean": {
+        "idw": 0.4848,
+        "blend": 0.5559,
+        "v1": 0.5303,
+        "v2": 0.5796
+      }
+    }
+  }
+}

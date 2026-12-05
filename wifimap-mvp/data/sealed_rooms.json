@@ -1,0 +1,51 @@
+{
+  "version": "v1",
+  "date": "2026-12-05",
+  "policy": "A sealed room's labels must not be inspected, used for tuning, or included in any training/adaptation split until the final blind evaluation is frozen.",
+  "current_rooms": {
+    "room1": {
+      "status": "development",
+      "ap_positions": ["room1_batch1", "room1_batch2", "room1_batch3"],
+      "points": 224,
+      "note": "three AP positions in the same room"
+    },
+    "room2": {
+      "status": "development_diagnostic",
+      "ap_positions": ["room2_batch1"],
+      "points": 23,
+      "note": "already inspected many times; no longer a blind test room"
+    }
+  },
+  "planned_rooms": [
+    {
+      "room_id": "room3",
+      "status": "planned",
+      "ap_positions": 2,
+      "target_points": 60,
+      "shared_anchors": 20,
+      "sealed": false
+    },
+    {
+      "room_id": "room4",
+      "status": "planned",
+      "ap_positions": 2,
+      "target_points": 60,
+      "shared_anchors": 20,
+      "sealed": false
+    },
+    {
+      "room_id": "room5",
+      "status": "planned_sealed",
+      "ap_positions": 2,
+      "target_points": 60,
+      "shared_anchors": 20,
+      "sealed": true
+    }
+  ],
+  "sealed_room_ids": ["room5"],
+  "notes": [
+    "room5 is the planned sealed room; its labels are hidden until the final blind evaluation.",
+    "room2 is reclassified as a development diagnostic because it has already been examined repeatedly.",
+    "The sealed list can be extended to room4 if two rooms are available for the final test."
+  ]
+}
