@@ -1,0 +1,10 @@
+{
+  "schema": "wifimap-standard-v1",
+  "rssi_1m_dbm": -33.540082,
+  "path_loss_exponent": 0.83,
+  "training_mae_db": 2.972751,
+  "training_points": 172,
+  "training_batches": 4,
+  "fit_rule": "n grid 0.5..4.0 step .01; median intercept; minimum training MAE",
+  "furniture_losses": "engineering defaults; not fitted or validated per material"
+}

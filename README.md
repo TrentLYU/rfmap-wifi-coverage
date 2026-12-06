@@ -1,58 +1,65 @@
 # WiFiMap / RF Map
 
-## 最新版：WiFiMap Static（浏览器端 IDW + U-Net）
+> **最新版（2026-12-06）：标准版 + Beta。** 在原 `rfmap-70-30` 基础上，吸收第三版的小样本物理/残差思路与第四版的纯浏览器体验，提供户型、AP、家具驱动的五档 Wi-Fi 覆盖预测，并用固定 30% 实测隐藏点报告真实误差。
 
-这是小组作业的**最新版**：把 WiFiMap MVP 做成了无需后端、打开即用的静态网页，并保留完整 FastAPI + Vue 版本。
+## 立即使用
 
-- **在线演示**：https://lucas-0507.github.io/rfmap-wifi-coverage/
-- **静态站目录**：[`wifimap-static/`](wifimap-static/)
-- **完整版目录**：[`wifimap-mvp/`](wifimap-mvp/)（FastAPI + Vue + SQLite + 服务端 U-Net）
+- **[打开最新版离线应用](outputs/rfmap-next/app.html)**：下载后双击即可，无需安装、后端或联网。
+- **[查看真实 70/30 评估报告](outputs/rfmap-next/report.md)**：含总体指标、两个 AP 批次、8 锚点实验、异常点敏感性与限制。
+- [源码与操作说明](wifimap-next/README.md) · [公开参考与许可边界](docs/wifimap-next-references.md) · [变更与决策记录](docs/wifimap-next-decisions.md)
 
-![WiFiMap Static](wifimap-static/screenshot.png)
+![最新版真实隐藏点误差](outputs/rfmap-next/figures/metrics_comparison.png)
 
-### 功能
+### 标准版与 Beta 分开
 
-- 上传户型图和 CSV（`x,y,rssi`）；
-- 设置房间长/宽、AP 坐标、X 方向；
-- **IDW** 浏览器内插值；
-- **U-Net v2** 浏览器内 ONNX 推理（9 通道，物理底图 + 残差）；
-- 连续渐变热力图 + 五档图例（`≥45 / 35–45 / 25–35 / 15–25 / 0–15 dB`）；
-- 导出 PNG / CSV；
-- 无后端、无安装，GitHub Pages 直接打开。
+| 版本 | 输入 | 推理方式 | 用途 |
+|---|---|---|---|
+| **标准版** | 户型图、真实宽深、AP 位置；可选墙体与家具 | 训练侧 172 点拟合的对数距离先验 + 墙体/家具射线遮挡；**不读取 RSSI 锚点** | 没有实测数据时做覆盖初估 |
+| **Beta** | 复杂多边形轮廓、AP、家具 + 至少 3 个 RSSI 点，建议 5–8 个分散点 | 锚点留一法选择距离指数 + 中位数校准 + 遮挡感知 IDW 残差 | 复杂户型、小样本现场校准、换 AP 位置 |
+| **Beta 蒸馏实验** | 同 Beta，需显式打开开关 | 公开物理先验指导的本地合成教师 + 轻量残差学生 | 研究用途；本次没有收益，**默认关闭** |
 
-### 本地运行静态版
+两版均可添加柜子、衣柜、床、沙发、椅子、桌子、马桶、书架、冰箱、洗衣机、浴缸、电视柜和绿植；位置、尺寸、旋转与衰减可编辑。支持连续 RSSI、五档覆盖、稀疏数字标注、工程 JSON、PNG 与网格 CSV。
 
-```powershell
-cd wifimap-static
-python -m http.server 8088
-```
+### 五档统一口径
 
-打开 `http://127.0.0.1:8088/`；示例：`http://127.0.0.1:8088/?sample=1&model=unet`。
+| 档位 | 含义 | RSSI / dBm |
+|---|---|---|
+| 1 | 很差 | < −80 |
+| 2 | 较差 | −80 至 < −70 |
+| 3 | 一般 | −70 至 < −60 |
+| 4 | 好 | −60 至 < −50 |
+| 5 | 非常好 | ≥ −50 |
 
-### 完整版（FastAPI + Vue）
+旧第四版页面使用正 dB 的显示刻度，本版统一为负 dBm 物理量；旧结果不与本版混算。**RSSI 档位不等于实际网速。**
 
-```powershell
-cd wifimap-mvp/backend
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+## 本次真实准确性
 
-cd wifimap-mvp/frontend
-npm install
-npm run dev
-```
+四批共 **247 个有效实测点**，逐批固定拆为 **172 训练 / 75 测试**（69.64% / 30.36%），训练与测试 ID 无交集。
 
-完整版支持项目/批次管理、户型标定、房间2 独立项目、U-Net 开关与五色图例。
+| 方法 | 隐藏点评估 | MAE | RMSE | 五档准确率 |
+|---|---:|---:|---:|---:|
+| 标准版 | 75 点 | **3.493 dB** | 5.506 dB | 100%* |
+| 标准版·留批次参考 | 75 点 | 4.196 dB | 5.961 dB | 100%* |
+| **Beta·70% 锚点** | 75 点 | **2.876 dB** | **4.755 dB** | 100%* |
+| 普通 IDW·70% 锚点 | 75 点 | 3.024 dB | 5.343 dB | 100%* |
+| **Beta·仅 8 锚点，20 种子** | 75 点反复复评 | **3.276 dB** | **5.054 dB** | 99.87%* |
+| 普通 IDW·仅 8 锚点，20 种子 | 75 点反复复评 | 3.547 dB | 5.854 dB | 99.93%* |
 
-### U-Net 说明（重要）
+\* **重要：75 个外测点全部属于“非常好”**，多数类基线也是 100%。这些百分比不能证明模型能区分其余四档；连续 dB 误差是本次更有意义的指标。Beta8 的 1500 条记录是 75 点 × 20 次抽样，不是新增独立测点。
 
-- 模型：`v2_fusion`，9 通道，物理底图 + 残差，训练数据为 1000 个合成/L 形场景、3–8 个点；
-- ONNX 与 PyTorch 输出最大差约 `1.8e-7`（归一化），约 `1.5e-5 dB`；
-- 静态版固定选最多 **8 个输入点**（最远点采样）；
-- **当前零样本 MAE 仍不如 IDW**，且跨房间/换 AP 未验证，所以 U-Net 只作实验模式，默认推荐 IDW；
-- 权重 SHA-256 见 [`wifimap-static/models/weights_sha256.json`](wifimap-static/models/weights_sha256.json)。
+两个 AP 位置实验对应 `room1_batch2` / `room1_batch3`，各 42 点，原表 AP 标签为 `(11,12)` / `(9,0)`。根目录新 `工作簿1.xlsx` 则是 room2 的 23 点 L 形数据；其中另一个 AP 坐标备注没有对应的第二张 RSSI 矩阵，未伪造成第二批实验。
+
+### 相对旧 MVP 的关键修正
+
+- 从“把插值/合成结果当答案”改为**真实 30% 标签只用于外测评分**；另列留批次参考与多数类基线。
+- 保留第三版“物理趋势 + 残差校正”的有效思路，但不强行使用历史中未稳定胜过 IDW 的 U-Net。
+- 继承第四版离线网页体验，修复为统一负 dBm 五档、复杂轮廓遮罩和可配置家具。
+- Beta 锚点内部留一法只读取可见点；墙体/家具同时影响物理底图和残差权重。
+- 网上参考不抓取商业热图；200 个合成场景蒸馏单独评估。蒸馏实验的真实 Beta8 MAE 为 3.346 dB，差于默认 3.276 dB，因此不作为默认模型。
 
 ---
 
-﻿## 历史版本：RF Map（v1–v3 + 巡测小车）
+## 历史版本：RF Map（v1–v4 + 巡测小车）
 
 从少量实测 RSSI 点出发，结合户型、路由器（AP）位置与可选家具几何，预测整间房的二维 Wi-Fi 信号覆盖图。
 
@@ -66,13 +73,15 @@ npm run dev
 - **本地离线使用**：无需云端 AI，预测网页可直接在浏览器中运行。
 - **自动巡测扩展**：通过麦克纳姆轮小车执行网格走停，为密集采集提供运动平台。
 
-## 三个版本与成果导航
+## 五个版本与成果导航
 
 | 版本 | 核心内容 | 数据与设置 | 主要成果 |
 |---|---|---|---|
-| **第三版（最新）** | 真实房间小样本建模、模型融合与部署 | 41 个有效实测点，训练 29 / 测试 12，48×48 网格 | 部署模型、完整报告、单文件离线工作台 |
-| **第二版** | 空房与家具数据、固定 70/30 划分、补全与布点双任务 | 空房 49 点 + 家具 140 点，共 189 点 | 五方法双任务对比、物理/插值基线、离线户型预测编辑器 |
-| **第一版** | 跨户型泛化与五种网络方案比较 | 49 个真实测点；1200 个仿真户型训练，200 个未见户型测试 | PG-MPR-UNet、跨户型评估、首版报告与离线网站 |
+| **最新版：标准版 + Beta** | 无锚点物理预测、复杂户型、小样本校准、家具与五档标注 | 四批 247 点，172 训练 / 75 测试；Beta8 复跑 20 次 | [单文件应用](outputs/rfmap-next/app.html)、[可复查报告](outputs/rfmap-next/report.md)、合成蒸馏实验 |
+| **第四版：WiFiMap Static / MVP** | 浏览器 IDW + 实验 U-Net；完整版项目/批次管理 | 1000 个合成/L 形场景，3–8 个输入点 | 静态网站、ONNX 推理、FastAPI + Vue 完整版 |
+| **第三版：真实房间 41 点** | 小样本建模、模型融合与部署 | 41 个有效实测点，训练 29 / 测试 12，48×48 网格 | 部署模型、完整报告、单文件离线工作台 |
+| **第二版：rfmap-70-30** | 空房与家具数据、固定 70/30、补全与布点双任务 | 空房 49 点 + 家具 140 点，共 189 点 | 五方法双任务对比、物理/插值基线、离线户型预测编辑器 |
+| **第一版：RF Map** | 跨户型泛化与五种网络方案比较 | 49 个真实测点；1200 个仿真户型训练，200 个未见户型测试 | PG-MPR-UNet、跨户型评估、首版报告与离线网站 |
 | **巡测小车** | 网格路线移动、定点停留与采集端扩展 | 规划 12 列 × 12 点，共 144 个测点 | miniAuto / Arduino Uno 工程、完整路线程序与路线图 |
 
 ## 实验数据与结果索引
@@ -80,11 +89,27 @@ npm run dev
 | 内容 | 数据与结果文件 |
 |---|---|
 | 实测数据 | [49 点原始表](data.xlsx) · [家具 140 点原始表](放家具数据.xlsx) · [49 点规范化 CSV](data/rfmap/measured.csv) · [第三版原始 42 条 / 有效 41 点 CSV](outputs/rfmap-real41/measured.csv) |
+| **最新版结果** | [评估报告](outputs/rfmap-next/report.md) · [固定划分](outputs/rfmap-next/split.json) · [汇总指标](outputs/rfmap-next/metrics.json) · [隐藏点预测](outputs/rfmap-next/predictions.csv) · [自检](outputs/rfmap-next/checks.json) |
+| 第四版数据与质量 | [四批数据说明](wifimap-mvp/data/README.md) · [数据质量报告](wifimap-mvp/data/quality_report.md) · [Static 说明](wifimap-static/README.md) |
 | 数据说明 | [实测 RSSI 数据来源、坐标与质量检查](outputs/实测RSSI数据说明.md) |
 | 第一版结果 | [跨户型仿真指标](outputs/rfmap-results/metrics_sim.json) · [真实房间指标](outputs/rfmap-results/metrics_real.json) · [分层指标](outputs/rfmap-results/metrics_stratified.json) |
 | 第二版结果 | [全部 189 点](outputs/rfmap-70-30/all_points.csv) · [训练/测试划分](outputs/rfmap-70-30/split.json) · [汇总指标](outputs/rfmap-70-30/metrics.json) · [隐藏点预测](outputs/rfmap-70-30/predictions.csv) |
 | 第三版结果 | [42 条原始记录（41 点有效）](outputs/rfmap-real41/measured.csv) · [汇总指标](outputs/rfmap-real41/metrics.json) · [残差融合记录](outputs/rfmap-real41/fusion.json) |
 | 独立基线结果 | [49 点交叉验证](outputs/member-progress/cby47/metrics-49.csv) · [140 点交叉验证](outputs/member-progress/cby47/metrics-140.csv) |
+
+---
+
+## 第四版：WiFiMap Static / FastAPI + Vue MVP
+
+第四版把 MVP 做成了无需后端的静态网页，并保留完整 FastAPI + Vue + SQLite 版本。
+
+- **静态站**：[目录与说明](wifimap-static/README.md)；支持上传户型图和 CSV、设置 AP、IDW、实验 U-Net、连续热力图与 PNG/CSV 导出。
+- **完整版**：[目录与说明](wifimap-mvp/README.md)；支持项目/批次管理、户型标定、房间2 独立项目与服务端 U-Net。
+- **模型边界**：U-Net v2 使用 1000 个合成/L 形场景、3–8 点；零样本 MAE 未稳定优于 IDW，跨房间/换 AP 未验证，因此只作实验模式。
+- **本地静态运行**：`cd wifimap-static && python -m http.server 8088`，访问 `http://127.0.0.1:8088/`。不能直接双击加载 ONNX/WASM；最新版 `app.html` 无此限制。
+- **旧图例注意**：第四版历史页面中的 `0–45 dB` 是旧的显示刻度；最新版已统一为 −80/−70/−60/−50 dBm 五档。
+
+[查看第四版网页推理与修复记录](wifimap-mvp/docs/Phase4_Web_Inference.md) · [权重哈希](wifimap-static/models/weights_sha256.json)
 
 ---
 
@@ -203,7 +228,7 @@ PG-MPR-UNet 在两种基础模型测试中均表现最好，并优于最强插�
 
 ## 巡测小车：面向密集 RSSI 采集的移动平台
 
-小车用于按网格路线移动和定点停留，为更密集、更自动化的 RSSI 采集提供运动平台。它不是第四个模型版本，而是 RF Map 的采集端扩展。
+小车用于按网格路线移动和定点停留，为更密集、更自动化的 RSSI 采集提供运动平台。它不参与覆盖预测模型的版本编号，而是 RF Map 的采集端扩展。
 
 ### 硬件与控制
 
@@ -232,13 +257,18 @@ PG-MPR-UNet 在两种基础模型测试中均表现最好，并优于最强插�
 ## 仓库主要目录
 
 ```text
+├── wifimap-next/               # 最新版：标准版 / Beta 源码、模型与网页指标
+├── wifimap-static/             # 第四版：纯浏览器 IDW + 实验 ONNX U-Net
+├── wifimap-mvp/                # 第四版完整版：FastAPI + Vue、四批清洗数据与训练
 ├── wifi_rf/                    # 第三版：网络训练、融合、部署与网页构建代码
-├── rfmap/                      # 第一、二版：仿真、网络、实验、评估与离线推理
+├── rfmap/                      # 第一、二版及最新版 Python 推理、蒸馏、评估、自检与报告
 ├── hardware/grid_car/          # 巡测小车 Mixly / Arduino Uno 工程
 ├── lab-tools/                  # ESP32-C6 / ESPectre 采集与设备自检工具
 ├── data/                       # 实测与仿真数据
 ├── models/                     # 第一版模型权重
+├── docs/                       # 路线示意图与最新版公开参考/许可说明
 └── outputs/
+    ├── rfmap-next/             # 最新版单文件应用、报告、图表、模型、划分与逐点指标
     ├── rfmap-real41/           # 第三版报告、模型、图表与单文件工作台
     ├── rfmap-70-30/            # 第二版报告、模型、图表与离线编辑器
     ├── rfmap-studio/           # 第一版离线网站
@@ -249,9 +279,12 @@ PG-MPR-UNet 在两种基础模型测试中均表现最好，并优于最强插�
 
 无需配置环境，可直接打开以下成果：
 
-1. [第三版单文件离线工作台](outputs/rfmap-real41/studio/index.html)
-2. [第二版离线户型预测编辑器](outputs/rfmap-70-30/studio/index.html)
-3. [第一版实验报告](outputs/RF覆盖预测实验报告.html)
-4. [实测数据与质量检查](outputs/实测RSSI数据说明.md)
-5. [小车完整巡测工程](hardware/grid_car/10_全图检测_顺序积木/)
+1. **[最新版标准版 / Beta 单文件应用](outputs/rfmap-next/app.html)**
+2. **[最新版真实准确性与限制](outputs/rfmap-next/report.md)**
+3. [第四版 Static 使用说明](wifimap-static/README.md)
+4. [第三版单文件离线工作台](outputs/rfmap-real41/studio/index.html)
+5. [第二版离线户型预测编辑器](outputs/rfmap-70-30/studio/index.html)
+6. [第一版实验报告](outputs/RF覆盖预测实验报告.html)
+7. [实测数据与质量检查](outputs/实测RSSI数据说明.md)
+8. [小车完整巡测工程](hardware/grid_car/10_全图检测_顺序积木/)
 

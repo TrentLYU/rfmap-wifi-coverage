@@ -1,0 +1,23 @@
+{
+  "schema": "wifimap-distillation-metrics-v1",
+  "data_kind": "synthetic_only",
+  "seed": 20261207,
+  "scenes": 200,
+  "train_scenes": 160,
+  "test_scenes": 40,
+  "anchors_per_scene": 8,
+  "queries_per_scene": 24,
+  "beta": {
+    "n": 960,
+    "mae_db": 1.4912703913674834,
+    "rmse_db": 2.0256502386383475,
+    "accuracy": 0.8864583333333333
+  },
+  "distilled": {
+    "n": 960,
+    "mae_db": 1.5024399492792422,
+    "rmse_db": 2.018243101394324,
+    "accuracy": 0.8833333333333333
+  },
+  "real_world_claim": "无；真实结果由 next_evaluate.py 单独计算"
+}

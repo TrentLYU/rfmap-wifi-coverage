@@ -1,10 +1,12 @@
-name: Deploy WiFiMap Static
+name: Deploy WiFiMap Static and Beta
 
 on:
   push:
     branches: [main]
     paths:
       - 'wifimap-static/**'
+      - 'wifimap-next/**'
+      - 'outputs/rfmap-next/wifimap-miniprogram.zip'
       - '.github/workflows/deploy-wifimap-static.yml'
   workflow_dispatch:
 
@@ -32,10 +34,21 @@ jobs:
         with:
           enablement: true
 
+      - name: Assemble legacy site and Beta
+        run: |
+          mkdir -p _site/beta
+          cp -R wifimap-static/. _site/
+          cp -R wifimap-next/. _site/beta/
+          if [ -f outputs/rfmap-next/wifimap-miniprogram.zip ]; then
+            mkdir -p _site/beta/downloads
+            cp outputs/rfmap-next/wifimap-miniprogram.zip _site/beta/downloads/
+          fi
+          touch _site/.nojekyll
+
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: wifimap-static
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RF Map · 标准版与 Beta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">RF</span><div><strong>WiFiMap</strong><small>户型 · AP · 家具 · 五档覆盖</small></div></div>
+  <div class="mode-switch" role="tablist" aria-label="模型版本">
+    <button class="mode active" data-mode="standard" role="tab">标准版<small>无需实测点</small></button>
+    <button class="mode" data-mode="beta" role="tab">Beta<small>复杂户型 + 少量校准</small></button>
+  </div>
+  <span class="offline">本地离线 · 2.4 GHz</span>
+</header>
+<main>
+  <section class="hero">
+    <div><p class="eyebrow">PLAN → ANCHOR → VERIFY</p><h1 id="modeTitle">告知 AP 位置，预见整屋信号。</h1><p id="modeDescription">上传户型底图，设置米制尺寸，描出墙体并添加家具；无需 RSSI 实测点即可生成五档覆盖。</p></div>
+    <div class="hero-actions"><button id="loadSample" class="button">载入 L 形示例</button><button id="runPrediction" class="button primary">生成五档预测</button></div>
+  </section>
+  <div id="notice" class="notice">标准版使用仅由 172 个训练点拟合的物理先验；新户型和家具材质属于近似预测。</div>
+  <section class="workspace">
+    <div class="map-panel">
+      <div class="toolbar" aria-label="绘图工具">
+        <button class="tool active" data-tool="select">选择 / 拖动</button><button class="tool" data-tool="ap">放置 AP</button>
+        <button class="tool" data-tool="wall">拖画墙体</button><button class="tool beta-only" data-tool="measure">添加 RSSI 点</button>
+        <button id="detectWalls" class="tool beta-only">识别墙体候选</button><button id="acceptWalls" class="tool beta-only" disabled>采用候选</button>
+        <button class="tool beta-only" data-tool="outline">描绘户型轮廓</button><button id="resetOutline" class="tool beta-only">恢复矩形</button>
+        <button id="completeOutline" class="tool beta-only" disabled>完成轮廓</button>
+      </div>
+      <div class="canvas-wrap"><canvas id="mapCanvas" aria-label="可编辑户型与 Wi-Fi 五档预测图"></canvas><div id="tooltip" class="tooltip hidden"></div></div>
+      <div class="map-footer"><span id="cursor">x / y · 米</span><span id="mapStatus">尚未生成预测</span></div>
+      <div id="legend" class="legend"></div>
+      <div class="display-row"><label>显示 <select id="displayMode"><option value="levels">五档信号</option><option value="continuous">连续 RSSI</option><option value="uncertainty">不确定性提示（非置信区间）</option></select></label><label class="check"><input id="showLabels" type="checkbox"> 稀疏标注档数</label><span>悬停查看连续 dBm</span></div>
+    </div>
+    <aside class="settings">
+      <details open><summary>01 · 户型图片与尺寸</summary><div class="section-body">
+        <div class="two"><label>宽度 / m<input id="roomW" type="number" min="0.5" max="100" step="0.01" value="12.643"></label><label>深度 / m<input id="roomH" type="number" min="0.5" max="100" step="0.01" value="11.737"></label></div>
+        <div class="button-row"><button id="importImage" class="button">上传户型图</button><button id="clearImage" class="button subtle">移除图片</button></div><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <label>底图透明度 <input id="imageOpacity" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+        <p class="hint">图片按户型外接框对齐。Beta 可在本地识别横/竖墙体候选，采用前必须核对；也可逐点描绘 L 形等多边形。起点在左下，x 向右、y 向上。</p><p id="outlineStatus" class="hint">当前：矩形</p>
+      </div></details>
+      <details open><summary>02 · 路由器（AP）</summary><div class="section-body">
+        <div class="two"><label>AP x / m<input id="apX" type="number" step="0.05" value="2"></label><label>AP y / m<input id="apY" type="number" step="0.05" value="6"></label></div><p class="hint">可输入坐标，也可选“放置 AP”后在图上点击。</p>
+      </div></details>
+      <details open><summary>03 · 墙体与家具</summary><div class="section-body">
+        <div class="add-row"><select id="furnitureType" aria-label="家具类型"></select><button id="addFurniture" class="button primary">添加家具</button></div>
+        <p class="hint">柜子、床、沙发、椅子、马桶等均可添加；拖动调整位置。默认衰减是工程假设，可在选中后修改。</p>
+        <div id="objectList" class="item-list"></div>
+        <div id="objectEditor" class="editor hidden"><strong id="objTitle">选中对象</strong><div class="two"><label>x / m<input id="objX" type="number" step="0.05"></label><label>y / m<input id="objY" type="number" step="0.05"></label><label>宽 / m<input id="objW" type="number" min="0.05" step="0.05"></label><label>深 / m<input id="objH" type="number" min="0.05" step="0.05"></label><label>旋转 / °<input id="objAngle" type="number" step="15"></label><label>衰减 / dB<input id="objLoss" type="number" min="0" max="40" step="0.5"></label></div><button id="deleteObject" class="button danger">删除选中项</button></div>
+      </div></details>
+      <details id="betaPoints" open class="beta-only"><summary>04 · Beta 实测锚点</summary><div class="section-body">
+        <div class="three"><label>x / m<input id="pointX" type="number" step="0.05" value="1"></label><label>y / m<input id="pointY" type="number" step="0.05" value="1"></label><label>RSSI / dBm<input id="pointRssi" type="number" min="-120" max="0" step="1" value="-50"></label></div>
+        <div class="button-row"><button id="addPoint" class="button primary">添加锚点</button><button id="importPoints" class="button">导入 CSV</button><button id="clearPoints" class="button subtle">清空</button></div><input id="pointsInput" type="file" accept=".csv,text/csv" hidden>
+        <p class="hint">至少 3 点，建议分散布置 5–8 点。CSV 列为 x,y,rssi 或 x_m,y_m,rssi_dbm；正数会按原项目约定转为负数。</p><div id="pointList" class="item-list"></div>
+        <label class="check"><input id="useDistilled" type="checkbox"> 启用合成蒸馏修正（实验；本次实测未改善）</label>
+      </div></details>
+      <details open><summary>05 · 保存与导出</summary><div class="section-body">
+        <div class="button-row"><button id="exportPng" class="button">预测 PNG</button><button id="exportCsv" class="button">网格 CSV</button></div><div class="button-row"><button id="saveProject" class="button">保存工程</button><button id="openProject" class="button">打开工程</button></div><input id="projectInput" type="file" accept=".json,application/json" hidden>
+        <p class="hint">工程保存几何、锚点与底图；预测不会读取工作簿中的隐藏答案。</p>
+      </div></details>
+    </aside>
+  </section>
+  <section class="evidence">
+    <div><p class="eyebrow">MEASURED EVIDENCE</p><h2>同一组 30% 实测点上的回顾性检验</h2><p>四批 247 点固定分为 172 训练 / 75 测试。Beta8 每批只从训练侧抽取 8 点，20 个种子复跑，外测点保持不变。</p></div>
+    <div class="metric-grid"><article><span>标准版 MAE</span><strong id="metricStandard">—</strong><small>仅户型 / AP / 家具</small></article><article><span>Beta8 MAE</span><strong id="metricBeta">—</strong><small>20 次 · 8 个锚点</small></article><article><span>Beta70 MAE</span><strong id="metricBeta70">—</strong><small>每批全部 70% 锚点</small></article><article><span>外测五档支持</span><strong id="metricSupport">—</strong><small>准确率不等于五档能力</small></article></div>
+    <p id="evidenceNote" class="evidence-note">请查看随附 metrics.json 与 report.md；历史第二版/第四版采用其他口径，不混入本次排名。</p>
+  </section>
+</main>
+<footer>RF Map · RSSI 单位 dBm，误差单位 dB。五档为 RSSI 强度，不等于网速；家具衰减未做逐材质实测标定。</footer>
+<script src="standard_model.js"></script><script src="distilled_model.js"></script><script src="evaluation.js"></script><script src="sample_project.js"></script><script src="model.js"></script><script src="app.js"></script><script src="boot.js"></script>
+</body></html>

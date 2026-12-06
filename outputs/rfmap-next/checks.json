@@ -1,0 +1,127 @@
+{
+  "schema": "wifimap-next-checks-v1",
+  "passed": true,
+  "count": 23,
+  "checks": [
+    {
+      "name": "five_grade_thresholds",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "grade_boundaries",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "standard_does_not_calibrate_from_rssi",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ap_position_changes_prediction",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all_common_furniture_supported",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "complex_outline_masks_cutout",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "beta_reproduces_visible_anchors",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "beta_requires_three_anchors",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "split_disjoint_room1_batch1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "split_complete_room1_batch1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "split_disjoint_room1_batch2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "split_complete_room1_batch2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "split_disjoint_room1_batch3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "split_complete_room1_batch3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "split_disjoint_room2_batch1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "split_complete_room2_batch1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "split_70_30_counts",
+      "passed": true,
+      "detail": [
+        172,
+        75
+      ]
+    },
+    {
+      "name": "external_metrics_use_75_points",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "five_grade_support_is_explicit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "distillation_uses_no_real_labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "offline_app_has_no_external_script_or_placeholder",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "readme_local_links_exist",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "python_javascript_numerical_parity",
+      "passed": true,
+      "detail": {
+        "max_abs_db": 0.0
+      }
+    }
+  ]
+}
