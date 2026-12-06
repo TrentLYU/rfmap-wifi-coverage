@@ -1,6 +1,10 @@
 # WiFiMap Next：标准版与 Beta
 
-本目录是**源码工程**。只想使用时，直接打开 [`../outputs/rfmap-next/app.html`](../outputs/rfmap-next/app.html)，无需服务器、后端或联网。
+本目录是**源码工程**。
+
+- **公网 Beta**：https://trentlyu.github.io/rfmap-wifi-coverage/beta/
+- **微信小程序源码下载**：https://trentlyu.github.io/rfmap-wifi-coverage/beta/downloads/wifimap-miniprogram.zip
+- 离线使用：直接打开 [`../outputs/rfmap-next/app.html`](../outputs/rfmap-next/app.html)，无需服务器、后端或联网。
 
 ## 两个版本分开使用
 

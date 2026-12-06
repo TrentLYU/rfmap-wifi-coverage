@@ -1,0 +1,94 @@
+<view class="page">
+  <view class="hero">
+    <view class="eyebrow">WIFIMAP · ON DEVICE</view>
+    <view class="title">户型 + 家具 + Wi-Fi 位置</view>
+    <view class="subtitle">在手机上预测整屋 RSSI 五档覆盖，图片和测点不上传服务器。</view>
+  </view>
+
+  <view class="mode-bar">
+    <button class="mode {{mode === 'standard' ? 'active' : ''}}" data-mode="standard" bindtap="switchMode">标准版</button>
+    <button class="mode {{mode === 'beta' ? 'active' : ''}}" data-mode="beta" bindtap="switchMode">Beta 小样本</button>
+  </view>
+
+  <view class="card">
+    <view class="section-title">1. 户型与 AP</view>
+    <view class="button-row">
+      <button class="secondary" size="mini" bindtap="chooseImage">选择户型图</button>
+      <button class="secondary" size="mini" bindtap="loadSample">载入 L 形示例</button>
+      <button class="secondary" size="mini" bindtap="clearImage">清除图片</button>
+    </view>
+    <view class="form-grid">
+      <label><text>实际宽度 / m</text><input class="input" type="digit" value="{{roomW}}" data-field="roomW" bindinput="onInput" /></label>
+      <label><text>实际深度 / m</text><input class="input" type="digit" value="{{roomD}}" data-field="roomD" bindinput="onInput" /></label>
+      <label><text>AP X / m</text><input class="input" type="digit" value="{{apX}}" data-field="apX" bindinput="onInput" /></label>
+      <label><text>AP Y / m</text><input class="input" type="digit" value="{{apY}}" data-field="apY" bindinput="onInput" /></label>
+    </view>
+    <view class="shape-row">
+      <text>基础轮廓</text>
+      <button size="mini" class="{{outlineKind === 'rect' ? 'primary' : 'secondary'}}" data-shape="rect" bindtap="setShape">矩形</button>
+      <button size="mini" class="{{outlineKind === 'L' ? 'primary' : 'secondary'}}" data-shape="L" bindtap="setShape">L 形</button>
+      <button size="mini" class="secondary" bindtap="resetOutline">恢复基础轮廓</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">2. 在图上布置</view>
+    <scroll-view scroll-x class="tool-scroll" enhanced show-scrollbar="{{false}}">
+      <view class="tool-row">
+        <button wx:for="{{tools}}" wx:key="id" wx:if="{{!item.beta || mode === 'beta'}}" size="mini" class="tool {{tool === item.id ? 'tool-active' : ''}}" data-tool="{{item.id}}" bindtap="selectTool">{{item.label}}</button>
+      </view>
+    </scroll-view>
+    <view class="furniture-row">
+      <picker mode="selector" range="{{furnitureOptions}}" range-key="label" value="{{furnitureIndex}}" bindchange="furnitureChange">
+        <view class="picker">当前家具：{{furnitureOptions[furnitureIndex].label}} · {{furnitureOptions[furnitureIndex].loss_db}} dB</view>
+      </picker>
+      <button size="mini" class="secondary" data-tool="furniture" bindtap="selectTool">点图添加</button>
+    </view>
+    <view wx:if="{{mode === 'beta'}}" class="beta-box">
+      <view class="measure-row">
+        <text>新测点 RSSI / dBm</text><input class="input small" type="digit" value="{{rssiInput}}" data-field="rssiInput" bindinput="onInput" />
+      </view>
+      <view class="button-row">
+        <button size="mini" class="secondary" bindtap="finishOutline">闭合轮廓</button>
+        <button size="mini" class="secondary" bindtap="undoOutline">撤销轮廓点</button>
+        <button size="mini" class="danger" bindtap="clearPoints">清空测点</button>
+      </view>
+      <view class="hint">至少 3 个测点，建议分散 5–8 点。选择“加测点”后点击图纸；正数会自动转成负数。</view>
+    </view>
+    <view class="hint">当前工具：{{toolLabel}}。查看模式下可拖动 AP、家具、墙体和测点；墙体工具支持拖画斜墙。</view>
+  </view>
+
+  <view class="map-card">
+    <canvas id="coverageCanvas" type="2d" class="coverage-canvas" bindtouchstart="onTouchStart" catchtouchmove="onTouchMove" bindtouchend="onTouchEnd" bindtouchcancel="onTouchEnd"></canvas>
+    <view class="map-status">{{mapStatus}}</view>
+    <view class="legend">
+      <view wx:for="{{grades}}" wx:key="grade" class="legend-item"><view class="swatch" style="background: {{item.color}}"></view><text>{{item.grade}}·{{item.name}}</text></view>
+    </view>
+  </view>
+
+  <button class="primary predict" bindtap="generate" disabled="{{working}}">{{working ? '正在计算…' : '生成五档预测'}}</button>
+  <view class="button-row export-row">
+    <button class="secondary" size="mini" bindtap="saveHeatmap">保存热图</button>
+    <button class="secondary" size="mini" bindtap="exportCsv">导出网格 CSV</button>
+    <button class="danger" size="mini" bindtap="deleteSelected" disabled="{{!selected}}">删除选中</button>
+  </view>
+
+  <view class="card" wx:if="{{objects.length}}">
+    <view class="section-title">已添加对象 · {{objects.length}}</view>
+    <view wx:for="{{objects}}" wx:key="key" class="object-row">
+      <text>{{item.label}}</text><button size="mini" class="danger" data-kind="{{item.kind}}" data-index="{{item.index}}" bindtap="deleteObject">删除</button>
+    </view>
+  </view>
+
+  <view class="card evidence">
+    <view class="section-title">真实 70/30 参考</view>
+    <view class="metric-grid">
+      <view><text>标准版 MAE</text><text class="metric-value">3.493 dB</text></view>
+      <view><text>Beta 8 点 MAE</text><text class="metric-value">3.276 dB</text></view>
+      <view><text>Beta 70% MAE</text><text class="metric-value">2.876 dB</text></view>
+      <view><text>验证方式</text><text class="metric-value">75 个隐藏点</text></view>
+    </view>
+    <view class="warning">外测点全部为“非常好”，不能据此证明其余四档识别能力。家具衰减为工程先验，RSSI 不等于实际网速。</view>
+  </view>
+  <view class="footer">WiFiMap Next · 无账号、无后端、无云端图片上传</view>
+</view>

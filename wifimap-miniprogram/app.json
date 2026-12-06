@@ -1,0 +1,12 @@
+{
+  "pages": ["pages/index/index"],
+  "window": {
+    "navigationBarTitleText": "WiFiMap 五档预测",
+    "navigationBarBackgroundColor": "#183b3b",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f3f5ef",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

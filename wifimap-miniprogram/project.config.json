@@ -1,0 +1,18 @@
+{
+  "description": "WiFiMap 标准版/Beta 微信小程序，本地计算，无后端。",
+  "appid": "touristappid",
+  "compileType": "miniprogram",
+  "libVersion": "3.5.5",
+  "projectname": "wifimap-next",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": false,
+    "ignoreUploadUnusedFiles": true
+  },
+  "packOptions": {
+    "ignore": [{"type": "folder", "value": "tests"}]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "wifimap-miniprogram-manifest-v1",
+  "appid_mode": "touristappid",
+  "release_status": "source_only_not_submitted_to_wechat",
+  "files": {
+    "README.md": "c9124e89af1750cd21744f22dc75ce0ca912e56fe8e3f703c9fb372387692e41",
+    "app.js": "d308f1f7f06817e02a6c016dc490b1632d49e30bb040f53280b175915c1539d6",
+    "app.json": "41f6648d3e6d25e89a1f31c43a2d92dd3775c9ef88da8f78c4c08818c6040ee3",
+    "app.wxss": "cc9cfbd69c8c22c7d4b837db7508791de2a8fd03c778f18e5eed7c7267f22390",
+    "pages/index/index.js": "89038e4fb8a1108484c56b6f54dbaf1f54cadf995ae695b81d509703df468b6f",
+    "pages/index/index.json": "609a23e70a76094f8d46538247ff660f8a781e2545c99673ca1f8c0cb696bff5",
+    "pages/index/index.wxml": "f15a5e0fc5ec0641463333b8cc856a5f39693e9f880d6d0a86c4ef6cbb858eaf",
+    "pages/index/index.wxss": "8401d3649b2cf9b427bc6733fe74b4d4204c8ae85ef5d300bd1e7297e22b5302",
+    "project.config.json": "cfc1dea9cd94253ab80718756eb24d9a1b397cce9822fb6939fd195e4d4b4397",
+    "sitemap.json": "3e112eae5ce1ecfffcf07cc616f05151dd3ad912632591dd921018d95dbace18",
+    "tests/model.test.js": "0947cb35b31c2457f838976a110acd202612a7a43f8b505356116eb745bdec2e",
+    "utils/model.js": "3aaf3cd65de4b509f540ab1866b143adf5526982876b07644bf69fcc026e9c55",
+    "utils/sample.js": "439cc73bbe1694607e5b4bae05c1d0a468bbe0106cba564ecd97289483758000"
+  }
+}

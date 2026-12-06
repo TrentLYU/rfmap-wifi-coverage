@@ -1,0 +1,43 @@
+{
+  "schema": "wifimap-miniprogram-checks-v1",
+  "passed": true,
+  "count": 9,
+  "checks": [
+    {
+      "name": "五档阈值与网页一致",
+      "passed": true
+    },
+    {
+      "name": "常见家具类型完整",
+      "passed": true
+    },
+    {
+      "name": "标准版不读取 RSSI 校准",
+      "passed": true
+    },
+    {
+      "name": "Beta 少于三点会阻止预测",
+      "passed": true
+    },
+    {
+      "name": "L 形切除区域不生成覆盖",
+      "passed": true
+    },
+    {
+      "name": "家具可添加并参与预测",
+      "passed": true
+    },
+    {
+      "name": "小程序与网页标准版逐格一致",
+      "passed": true
+    },
+    {
+      "name": "小程序与网页 Beta 逐格一致",
+      "passed": true
+    },
+    {
+      "name": "可见锚点能被 Beta 复原",
+      "passed": true
+    }
+  ]
+}

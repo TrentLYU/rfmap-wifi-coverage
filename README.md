@@ -4,6 +4,8 @@
 
 ## 立即使用
 
+- **[打开公网 Beta](https://trentlyu.github.io/rfmap-wifi-coverage/beta/)**：直接进入 Beta 和 L 形示例，手机/电脑浏览器均可使用。
+- **[下载微信小程序源码](https://trentlyu.github.io/rfmap-wifi-coverage/beta/downloads/wifimap-miniprogram.zip)**：[导入与上架说明](wifimap-miniprogram/README.md)。
 - **[打开最新版离线应用](outputs/rfmap-next/app.html)**：下载后双击即可，无需安装、后端或联网。
 - **[查看真实 70/30 评估报告](outputs/rfmap-next/report.md)**：含总体指标、两个 AP 批次、8 锚点实验、异常点敏感性与限制。
 - [源码与操作说明](wifimap-next/README.md) · [公开参考与许可边界](docs/wifimap-next-references.md) · [变更与决策记录](docs/wifimap-next-decisions.md)
@@ -56,6 +58,15 @@
 - 继承第四版离线网页体验，修复为统一负 dBm 五档、复杂轮廓遮罩和可配置家具。
 - Beta 锚点内部留一法只读取可见点；墙体/家具同时影响物理底图和残差权重。
 - 网上参考不抓取商业热图；200 个合成场景蒸馏单独评估。蒸馏实验的真实 Beta8 MAE 为 3.346 dB，差于默认 3.276 dB，因此不作为默认模型。
+
+## 微信小程序
+
+已提供原生微信小程序工程 [`wifimap-miniprogram/`](wifimap-miniprogram/)：标准版/Beta、图片选择、AP 与测点触屏布置、家具、墙体、自定义轮廓、五档热图、相册图片和网格 CSV 导出均在本地完成。
+
+- 公网 Beta：https://trentlyu.github.io/rfmap-wifi-coverage/beta/
+- 小程序 ZIP：https://trentlyu.github.io/rfmap-wifi-coverage/beta/downloads/wifimap-miniprogram.zip
+- 9 项 Node 模型对照测试通过；小程序与网页的 24×24 示例网格逐格一致。
+- 当前交付是**可导入源码，不是已上架小程序**。真机预览、上传、审核和发布需要你的微信 AppID 与微信公众平台账号。
 
 ---
 
@@ -258,6 +269,7 @@ PG-MPR-UNet 在两种基础模型测试中均表现最好，并优于最强插�
 
 ```text
 ├── wifimap-next/               # 最新版：标准版 / Beta 源码、模型与网页指标
+├── wifimap-miniprogram/        # 最新版微信小程序：触屏交互、同一模型内核、图片/CSV 导出
 ├── wifimap-static/             # 第四版：纯浏览器 IDW + 实验 ONNX U-Net
 ├── wifimap-mvp/                # 第四版完整版：FastAPI + Vue、四批清洗数据与训练
 ├── wifi_rf/                    # 第三版：网络训练、融合、部署与网页构建代码
@@ -279,12 +291,14 @@ PG-MPR-UNet 在两种基础模型测试中均表现最好，并优于最强插�
 
 无需配置环境，可直接打开以下成果：
 
-1. **[最新版标准版 / Beta 单文件应用](outputs/rfmap-next/app.html)**
-2. **[最新版真实准确性与限制](outputs/rfmap-next/report.md)**
-3. [第四版 Static 使用说明](wifimap-static/README.md)
-4. [第三版单文件离线工作台](outputs/rfmap-real41/studio/index.html)
-5. [第二版离线户型预测编辑器](outputs/rfmap-70-30/studio/index.html)
-6. [第一版实验报告](outputs/RF覆盖预测实验报告.html)
-7. [实测数据与质量检查](outputs/实测RSSI数据说明.md)
-8. [小车完整巡测工程](hardware/grid_car/10_全图检测_顺序积木/)
+1. **[公网 Beta](https://trentlyu.github.io/rfmap-wifi-coverage/beta/)**
+2. **[微信小程序源码与导入说明](wifimap-miniprogram/README.md)**
+3. **[最新版标准版 / Beta 单文件应用](outputs/rfmap-next/app.html)**
+4. **[最新版真实准确性与限制](outputs/rfmap-next/report.md)**
+5. [第四版 Static 使用说明](wifimap-static/README.md)
+6. [第三版单文件离线工作台](outputs/rfmap-real41/studio/index.html)
+7. [第二版离线户型预测编辑器](outputs/rfmap-70-30/studio/index.html)
+8. [第一版实验报告](outputs/RF覆盖预测实验报告.html)
+9. [实测数据与质量检查](outputs/实测RSSI数据说明.md)
+10. [小车完整巡测工程](hardware/grid_car/10_全图检测_顺序积木/)
 

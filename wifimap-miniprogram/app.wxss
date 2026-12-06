@@ -1,0 +1,12 @@
+page {
+  background: #f3f5ef;
+  color: #183b3b;
+  font-size: 28rpx;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+button { font-size: 28rpx; }
+button::after { border: 0; }
+.input { background: #fff; border: 2rpx solid #dce4dd; border-radius: 16rpx; padding: 18rpx 22rpx; box-sizing: border-box; }
+.primary { background: #27795f; color: #fff; }
+.secondary { background: #e2ece4; color: #183b3b; }
+.danger { background: #fff0eb; color: #a54534; }
