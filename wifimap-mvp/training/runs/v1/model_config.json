@@ -1,0 +1,21 @@
+{
+  "arch": "unet",
+  "in_channels": 7,
+  "base": 16,
+  "grid": 64,
+  "channels": [
+    "room_mask",
+    "boundary_map",
+    "ap_map",
+    "distance_to_ap",
+    "sparse_rssi",
+    "measurement_mask",
+    "furniture_map"
+  ],
+  "rssi_min": -95.0,
+  "rssi_max": -10.0,
+  "normalization": "(rssi - rssi_min) / (rssi_max - rssi_min)",
+  "grid_convention": "row 0 = y=0 (bottom); x grows right; room bbox normalized to grid",
+  "output_activation": "sigmoid",
+  "trained_with": "synthetic scenes + room1_batch1 fine-tune"
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WiFiMap Static · RSSI 热力图</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand">WiFiMap <span>STATIC</span></div>
+      <p>户型图 + AP + 少量实测点 → 整屋 RSSI 热力图。纯浏览器运行，无需后端。</p>
+    </div>
+    <span class="pill" id="modelState">IDW 就绪</span>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <h2>1. 数据</h2>
+      <label class="field">户型图（PNG/JPG）
+        <input id="floorplanInput" type="file" accept="image/*" />
+      </label>
+      <label class="field">RSSI CSV（x,y,rssi）
+        <input id="csvInput" type="file" accept=".csv,text/csv" />
+      </label>
+      <button id="sampleBtn" class="ghost">载入示例（户型1 批次1）</button>
+      <p class="hint" id="dataHint">未加载数据。</p>
+
+      <h2>2. 房间与 AP</h2>
+      <div class="grid2">
+        <label class="field">长（左右，m）<input id="roomWidth" type="number" step="0.001" value="12.643" /></label>
+        <label class="field">宽（上下，m）<input id="roomDepth" type="number" step="0.001" value="11.737" /></label>
+        <label class="field">AP X（m）<input id="apX" type="number" step="0.001" value="0.9" /></label>
+        <label class="field">AP Y（m）<input id="apY" type="number" step="0.001" value="6" /></label>
+      </div>
+      <label class="check"><input id="fromRight" type="checkbox" checked /> X 从右墙起算</label>
+      <label class="check"><input id="mirrorImage" type="checkbox" /> 户型图左右镜像</label>
+
+      <h2>3. 预测</h2>
+      <label class="field">模型
+        <select id="modelSelect">
+          <option value="idw">IDW 插值（默认）</option>
+          <option value="unet">U-Net v2（9 通道，实验）</option>
+        </select>
+      </label>
+      <label class="field">网格
+        <select id="gridSelect">
+          <option value="0.2">0.2 m</option>
+          <option value="0.1" selected>0.1 m</option>
+          <option value="0.05">0.05 m</option>
+        </select>
+      </label>
+      <button id="renderBtn" class="primary">生成热力图</button>
+      <button id="pngBtn" class="ghost">导出 PNG</button>
+      <button id="csvBtn" class="ghost">导出 CSV</button>
+      <p class="hint" id="status">U-Net 首次加载约 8 MB，需联网。</p>
+    </section>
+
+    <section class="panel stage">
+      <div class="stage-head">
+        <h2>RSSI 热力图</h2>
+        <span id="methodLabel">IDW</span>
+      </div>
+      <canvas id="canvas" width="1000" height="680"></canvas>
+      <div class="legend">
+        <span>RSSI（|dBm| 渐变）</span>
+        <span class="bar"></span>
+        <span class="ticks"><i>≥45</i><i>35–45</i><i>25–35</i><i>15–25</i><i>0–15</i></span>
+        <span class="key"><i class="dot"></i>实测点</span>
+        <span class="key"><i class="tri"></i>AP</span>
+      </div>
+      <p class="hint" id="note">颜色为连续渐变；五档只作图例刻度。U-Net 为实验模式，跨房间/换 AP 未验证。</p>
+    </section>
+  </main>
+
+  <script src="vendor/ort/ort.wasm.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

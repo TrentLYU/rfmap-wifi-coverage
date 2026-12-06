@@ -1,0 +1,5 @@
+﻿{
+    "v2_fusion.onnx":  "2326b7b8025f658132d92c1a5a9394c6d78ce2b3417001d9da39debe5ed848e4",
+    "source":  "training/runs/v2_fusion/best_model.pth",
+    "bytes":  7782214
+}

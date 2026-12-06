@@ -1,0 +1,1250 @@
+{
+  "buckets_m": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      1.0,
+      2.0
+    ],
+    [
+      2.0,
+      null
+    ]
+  ],
+  "batches": {
+    "room1_batch1": {
+      "3": {
+        "majority": {
+          "0": {
+            "n": 11,
+            "mae_db": 1.9091,
+            "rmse_db": 2.6112,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 400,
+            "mae_db": 2.5475,
+            "rmse_db": 3.5175,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 2329,
+            "mae_db": 3.2147,
+            "rmse_db": 4.5119,
+            "distance": "[2,inf)"
+          }
+        },
+        "median": {
+          "0": {
+            "n": 11,
+            "mae_db": 2.8182,
+            "rmse_db": 3.5548,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 400,
+            "mae_db": 2.6425,
+            "rmse_db": 3.8817,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 2329,
+            "mae_db": 3.0897,
+            "rmse_db": 4.6896,
+            "distance": "[2,inf)"
+          }
+        },
+        "idw": {
+          "0": {
+            "n": 11,
+            "mae_db": 2.7324,
+            "rmse_db": 3.3487,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 400,
+            "mae_db": 2.5295,
+            "rmse_db": 3.3594,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 2329,
+            "mae_db": 3.0652,
+            "rmse_db": 4.4858,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_loss": {
+          "0": {
+            "n": 11,
+            "mae_db": 3.438,
+            "rmse_db": 3.9119,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 400,
+            "mae_db": 2.9953,
+            "rmse_db": 3.8102,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 2329,
+            "mae_db": 4.0486,
+            "rmse_db": 5.0795,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_residual": {
+          "0": {
+            "n": 11,
+            "mae_db": 2.6874,
+            "rmse_db": 3.2203,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 400,
+            "mae_db": 2.5298,
+            "rmse_db": 3.2974,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 2329,
+            "mae_db": 3.807,
+            "rmse_db": 4.8309,
+            "distance": "[2,inf)"
+          }
+        }
+      },
+      "5": {
+        "majority": {
+          "0": {
+            "n": 20,
+            "mae_db": 2.05,
+            "rmse_db": 2.6173,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 620,
+            "mae_db": 2.7161,
+            "rmse_db": 3.7317,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 2060,
+            "mae_db": 3.2364,
+            "rmse_db": 4.5437,
+            "distance": "[2,inf)"
+          }
+        },
+        "median": {
+          "0": {
+            "n": 20,
+            "mae_db": 2.0,
+            "rmse_db": 2.49,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 620,
+            "mae_db": 2.5,
+            "rmse_db": 3.6961,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 2060,
+            "mae_db": 3.1282,
+            "rmse_db": 4.7075,
+            "distance": "[2,inf)"
+          }
+        },
+        "idw": {
+          "0": {
+            "n": 20,
+            "mae_db": 2.4102,
+            "rmse_db": 2.9556,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 620,
+            "mae_db": 2.4862,
+            "rmse_db": 3.3596,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 2060,
+            "mae_db": 3.2426,
+            "rmse_db": 4.8072,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_loss": {
+          "0": {
+            "n": 20,
+            "mae_db": 3.2513,
+            "rmse_db": 3.702,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 620,
+            "mae_db": 3.2669,
+            "rmse_db": 4.1895,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 2060,
+            "mae_db": 3.7803,
+            "rmse_db": 4.7603,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_residual": {
+          "0": {
+            "n": 20,
+            "mae_db": 2.4228,
+            "rmse_db": 2.906,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 620,
+            "mae_db": 2.5007,
+            "rmse_db": 3.2725,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 2060,
+            "mae_db": 3.237,
+            "rmse_db": 4.132,
+            "distance": "[2,inf)"
+          }
+        }
+      },
+      "8": {
+        "majority": {
+          "0": {
+            "n": 32,
+            "mae_db": 2.0938,
+            "rmse_db": 2.7557,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 896,
+            "mae_db": 2.9129,
+            "rmse_db": 4.1485,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 1712,
+            "mae_db": 3.2319,
+            "rmse_db": 4.4936,
+            "distance": "[2,inf)"
+          }
+        },
+        "median": {
+          "0": {
+            "n": 32,
+            "mae_db": 1.9688,
+            "rmse_db": 2.5495,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 896,
+            "mae_db": 2.6373,
+            "rmse_db": 4.1562,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 1712,
+            "mae_db": 2.9515,
+            "rmse_db": 4.4603,
+            "distance": "[2,inf)"
+          }
+        },
+        "idw": {
+          "0": {
+            "n": 32,
+            "mae_db": 2.4811,
+            "rmse_db": 3.0387,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 896,
+            "mae_db": 2.431,
+            "rmse_db": 3.4258,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 1712,
+            "mae_db": 3.0059,
+            "rmse_db": 4.4074,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_loss": {
+          "0": {
+            "n": 32,
+            "mae_db": 3.3799,
+            "rmse_db": 4.0152,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 896,
+            "mae_db": 3.1629,
+            "rmse_db": 4.0601,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 1712,
+            "mae_db": 3.6991,
+            "rmse_db": 4.6523,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_residual": {
+          "0": {
+            "n": 32,
+            "mae_db": 2.4717,
+            "rmse_db": 3.0252,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 896,
+            "mae_db": 2.4261,
+            "rmse_db": 3.2148,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 1712,
+            "mae_db": 3.056,
+            "rmse_db": 3.965,
+            "distance": "[2,inf)"
+          }
+        }
+      }
+    },
+    "room1_batch2": {
+      "3": {
+        "majority": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 12,
+            "mae_db": 8.75,
+            "rmse_db": 13.6473,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 768,
+            "mae_db": 4.2083,
+            "rmse_db": 6.5753,
+            "distance": "[2,inf)"
+          }
+        },
+        "median": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 12,
+            "mae_db": 8.8333,
+            "rmse_db": 13.9284,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 768,
+            "mae_db": 4.1211,
+            "rmse_db": 6.3397,
+            "distance": "[2,inf)"
+          }
+        },
+        "idw": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 12,
+            "mae_db": 9.8036,
+            "rmse_db": 14.266,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 768,
+            "mae_db": 4.3988,
+            "rmse_db": 6.5933,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_loss": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 12,
+            "mae_db": 6.8248,
+            "rmse_db": 9.9583,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 768,
+            "mae_db": 4.2305,
+            "rmse_db": 6.1331,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_residual": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 12,
+            "mae_db": 10.903,
+            "rmse_db": 15.7149,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 768,
+            "mae_db": 4.6414,
+            "rmse_db": 6.6601,
+            "distance": "[2,inf)"
+          }
+        }
+      },
+      "5": {
+        "majority": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 15,
+            "mae_db": 9.0667,
+            "rmse_db": 14.5968,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 725,
+            "mae_db": 3.4759,
+            "rmse_db": 5.7003,
+            "distance": "[2,inf)"
+          }
+        },
+        "median": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 15,
+            "mae_db": 9.2667,
+            "rmse_db": 14.8706,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 725,
+            "mae_db": 3.6317,
+            "rmse_db": 5.7664,
+            "distance": "[2,inf)"
+          }
+        },
+        "idw": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 15,
+            "mae_db": 10.3525,
+            "rmse_db": 15.2538,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 725,
+            "mae_db": 4.2904,
+            "rmse_db": 6.4135,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_loss": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 15,
+            "mae_db": 7.3358,
+            "rmse_db": 10.1685,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 725,
+            "mae_db": 4.1158,
+            "rmse_db": 5.9565,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_residual": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 15,
+            "mae_db": 11.2924,
+            "rmse_db": 16.2417,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 725,
+            "mae_db": 4.2506,
+            "rmse_db": 6.3389,
+            "distance": "[2,inf)"
+          }
+        }
+      },
+      "8": {
+        "majority": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 20,
+            "mae_db": 8.8,
+            "rmse_db": 14.5086,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 660,
+            "mae_db": 3.4697,
+            "rmse_db": 5.7171,
+            "distance": "[2,inf)"
+          }
+        },
+        "median": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 20,
+            "mae_db": 9.1,
+            "rmse_db": 14.3117,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 660,
+            "mae_db": 3.6364,
+            "rmse_db": 5.8099,
+            "distance": "[2,inf)"
+          }
+        },
+        "idw": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 20,
+            "mae_db": 9.6403,
+            "rmse_db": 14.7377,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 660,
+            "mae_db": 3.8664,
+            "rmse_db": 5.9391,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_loss": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 20,
+            "mae_db": 6.2391,
+            "rmse_db": 9.0236,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 660,
+            "mae_db": 3.9388,
+            "rmse_db": 5.9028,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_residual": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 20,
+            "mae_db": 9.603,
+            "rmse_db": 14.6267,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 660,
+            "mae_db": 3.9368,
+            "rmse_db": 6.0249,
+            "distance": "[2,inf)"
+          }
+        }
+      }
+    },
+    "room1_batch3": {
+      "3": {
+        "majority": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 12,
+            "mae_db": 4.1667,
+            "rmse_db": 5.0,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 768,
+            "mae_db": 3.5716,
+            "rmse_db": 5.4007,
+            "distance": "[2,inf)"
+          }
+        },
+        "median": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 12,
+            "mae_db": 4.3333,
+            "rmse_db": 5.3852,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 768,
+            "mae_db": 3.5768,
+            "rmse_db": 5.1812,
+            "distance": "[2,inf)"
+          }
+        },
+        "idw": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 12,
+            "mae_db": 3.1468,
+            "rmse_db": 4.0237,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 768,
+            "mae_db": 3.3086,
+            "rmse_db": 4.7726,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_loss": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 12,
+            "mae_db": 3.2993,
+            "rmse_db": 4.3806,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 768,
+            "mae_db": 4.2555,
+            "rmse_db": 5.3452,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_residual": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 12,
+            "mae_db": 2.0669,
+            "rmse_db": 2.5386,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 768,
+            "mae_db": 3.4837,
+            "rmse_db": 4.4102,
+            "distance": "[2,inf)"
+          }
+        }
+      },
+      "5": {
+        "majority": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 15,
+            "mae_db": 6.2667,
+            "rmse_db": 8.5635,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 725,
+            "mae_db": 2.8841,
+            "rmse_db": 4.5651,
+            "distance": "[2,inf)"
+          }
+        },
+        "median": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 15,
+            "mae_db": 5.6,
+            "rmse_db": 7.746,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 725,
+            "mae_db": 3.1255,
+            "rmse_db": 4.6948,
+            "distance": "[2,inf)"
+          }
+        },
+        "idw": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 15,
+            "mae_db": 3.6861,
+            "rmse_db": 5.0324,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 725,
+            "mae_db": 3.1774,
+            "rmse_db": 4.6673,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_loss": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 15,
+            "mae_db": 3.2176,
+            "rmse_db": 4.1988,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 725,
+            "mae_db": 3.8676,
+            "rmse_db": 4.9638,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_residual": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 15,
+            "mae_db": 2.5991,
+            "rmse_db": 2.996,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 725,
+            "mae_db": 3.3045,
+            "rmse_db": 4.2083,
+            "distance": "[2,inf)"
+          }
+        }
+      },
+      "8": {
+        "majority": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 20,
+            "mae_db": 6.8,
+            "rmse_db": 9.1433,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 660,
+            "mae_db": 3.1727,
+            "rmse_db": 4.8342,
+            "distance": "[2,inf)"
+          }
+        },
+        "median": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 20,
+            "mae_db": 6.675,
+            "rmse_db": 9.107,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 660,
+            "mae_db": 2.9447,
+            "rmse_db": 4.3488,
+            "distance": "[2,inf)"
+          }
+        },
+        "idw": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 20,
+            "mae_db": 4.8883,
+            "rmse_db": 6.9988,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 660,
+            "mae_db": 3.0476,
+            "rmse_db": 4.3768,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_loss": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 20,
+            "mae_db": 2.8056,
+            "rmse_db": 3.5616,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 660,
+            "mae_db": 3.6547,
+            "rmse_db": 4.7171,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_residual": {
+          "0": {
+            "n": 0,
+            "mae_db": null,
+            "rmse_db": null,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 20,
+            "mae_db": 3.2239,
+            "rmse_db": 3.8468,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 660,
+            "mae_db": 3.0606,
+            "rmse_db": 3.8965,
+            "distance": "[2,inf)"
+          }
+        }
+      }
+    },
+    "room2_batch1": {
+      "3": {
+        "majority": {
+          "0": {
+            "n": 12,
+            "mae_db": 7.5,
+            "rmse_db": 9.037,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 235,
+            "mae_db": 6.8553,
+            "rmse_db": 8.7604,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 153,
+            "mae_db": 7.7843,
+            "rmse_db": 9.5818,
+            "distance": "[2,inf)"
+          }
+        },
+        "median": {
+          "0": {
+            "n": 12,
+            "mae_db": 5.3333,
+            "rmse_db": 6.733,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 235,
+            "mae_db": 6.5745,
+            "rmse_db": 8.5345,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 153,
+            "mae_db": 8.268,
+            "rmse_db": 10.2482,
+            "distance": "[2,inf)"
+          }
+        },
+        "idw": {
+          "0": {
+            "n": 12,
+            "mae_db": 5.1379,
+            "rmse_db": 5.252,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 235,
+            "mae_db": 5.6864,
+            "rmse_db": 7.3955,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 153,
+            "mae_db": 8.3418,
+            "rmse_db": 10.283,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_loss": {
+          "0": {
+            "n": 12,
+            "mae_db": 7.2657,
+            "rmse_db": 8.0573,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 235,
+            "mae_db": 6.5191,
+            "rmse_db": 7.8662,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 153,
+            "mae_db": 6.8417,
+            "rmse_db": 8.2206,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_residual": {
+          "0": {
+            "n": 12,
+            "mae_db": 4.7041,
+            "rmse_db": 4.7784,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 235,
+            "mae_db": 4.7176,
+            "rmse_db": 6.1482,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 153,
+            "mae_db": 5.7234,
+            "rmse_db": 7.3605,
+            "distance": "[2,inf)"
+          }
+        }
+      },
+      "5": {
+        "majority": {
+          "0": {
+            "n": 17,
+            "mae_db": 7.2941,
+            "rmse_db": 8.7917,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 277,
+            "mae_db": 7.0758,
+            "rmse_db": 8.937,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 66,
+            "mae_db": 8.9242,
+            "rmse_db": 10.6294,
+            "distance": "[2,inf)"
+          }
+        },
+        "median": {
+          "0": {
+            "n": 17,
+            "mae_db": 7.4118,
+            "rmse_db": 9.0033,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 277,
+            "mae_db": 6.4874,
+            "rmse_db": 8.2464,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 66,
+            "mae_db": 8.5152,
+            "rmse_db": 10.3294,
+            "distance": "[2,inf)"
+          }
+        },
+        "idw": {
+          "0": {
+            "n": 17,
+            "mae_db": 4.8489,
+            "rmse_db": 5.2811,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 277,
+            "mae_db": 5.4742,
+            "rmse_db": 7.218,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 66,
+            "mae_db": 9.2272,
+            "rmse_db": 10.7711,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_loss": {
+          "0": {
+            "n": 17,
+            "mae_db": 7.5953,
+            "rmse_db": 8.5778,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 277,
+            "mae_db": 5.9456,
+            "rmse_db": 7.1532,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 66,
+            "mae_db": 5.713,
+            "rmse_db": 6.9583,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_residual": {
+          "0": {
+            "n": 17,
+            "mae_db": 4.3765,
+            "rmse_db": 4.6876,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 277,
+            "mae_db": 4.5095,
+            "rmse_db": 5.7244,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 66,
+            "mae_db": 4.9501,
+            "rmse_db": 6.7142,
+            "distance": "[2,inf)"
+          }
+        }
+      },
+      "8": {
+        "majority": {
+          "0": {
+            "n": 21,
+            "mae_db": 7.0,
+            "rmse_db": 9.3018,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 264,
+            "mae_db": 7.6061,
+            "rmse_db": 9.4596,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 15,
+            "mae_db": 9.0667,
+            "rmse_db": 10.7145,
+            "distance": "[2,inf)"
+          }
+        },
+        "median": {
+          "0": {
+            "n": 21,
+            "mae_db": 7.2619,
+            "rmse_db": 8.4297,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 264,
+            "mae_db": 6.5038,
+            "rmse_db": 8.3663,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 15,
+            "mae_db": 8.1,
+            "rmse_db": 9.6962,
+            "distance": "[2,inf)"
+          }
+        },
+        "idw": {
+          "0": {
+            "n": 21,
+            "mae_db": 4.8123,
+            "rmse_db": 5.5851,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 264,
+            "mae_db": 5.3938,
+            "rmse_db": 7.2581,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 15,
+            "mae_db": 8.3669,
+            "rmse_db": 9.7561,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_loss": {
+          "0": {
+            "n": 21,
+            "mae_db": 8.0598,
+            "rmse_db": 9.2839,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 264,
+            "mae_db": 5.4756,
+            "rmse_db": 6.6328,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 15,
+            "mae_db": 5.0615,
+            "rmse_db": 6.7468,
+            "distance": "[2,inf)"
+          }
+        },
+        "path_residual": {
+          "0": {
+            "n": 21,
+            "mae_db": 4.3783,
+            "rmse_db": 4.8657,
+            "distance": "[0,1)"
+          },
+          "1": {
+            "n": 264,
+            "mae_db": 4.4468,
+            "rmse_db": 5.673,
+            "distance": "[1,2)"
+          },
+          "2": {
+            "n": 15,
+            "mae_db": 4.5167,
+            "rmse_db": 6.5535,
+            "distance": "[2,inf)"
+          }
+        }
+      }
+    }
+  }
+}

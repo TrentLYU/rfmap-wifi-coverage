@@ -1,0 +1,8 @@
+﻿{
+    "v1_best_model.pth":  "3fbc9af1ecca9bcd2b82ef5e28652178ccd1a7d9e70e79a9456f647fa9b51050",
+    "sparse3_8_e100_best_model.pth":  "2651df9471f67410f0537542e52c52830d58d700193276b3e9fca63132cb3ff2",
+    "residual_zero.pth":  "2ef48ff3acc461084f7042ab4eff14fde70321cbee6858df8773cbdcc75eaefa",
+    "residual_adapted.pth":  "fa419979000f313de14cfd301531ff4dce4ab70d0c8cef48e3409768fddee046",
+    "C_path_residual_zero.pth":  "2ef48ff3acc461084f7042ab4eff14fde70321cbee6858df8773cbdcc75eaefa",
+    "C_path_residual_adapted.pth":  "0db7175a21ff3b93ee889478d69c1eda9ea42ed8449278af02d5d776190cdc77"
+}

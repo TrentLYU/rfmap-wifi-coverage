@@ -1,0 +1,119 @@
+{
+  "protocol": "frozen residual trained on room1; K visible points from room2 only",
+  "zero_checkpoint": "C:\\Users\\11460\\Documents\\deepseek-harness\\default-workspace\\wifimap_dec\\training\\runs_opt_v2\\residual_zero.pth",
+  "adapted_checkpoint": "C:\\Users\\11460\\Documents\\deepseek-harness\\default-workspace\\wifimap_dec\\training\\runs_opt_v2\\residual_adapted.pth",
+  "room": "room2_batch1",
+  "k": {
+    "3": {
+      "idw": {
+        "mae_db": 6.681,
+        "rmse_db": 8.4487,
+        "accuracy": 0.4825,
+        "ordinal_mae": 0.555,
+        "two_step_rate": 0.0375
+      },
+      "path_loss": {
+        "mae_db": 6.6471,
+        "rmse_db": 7.8086,
+        "accuracy": 0.5,
+        "ordinal_mae": 0.5325,
+        "two_step_rate": 0.0325
+      },
+      "path_residual": {
+        "mae_db": 5.0978,
+        "rmse_db": 6.4125,
+        "accuracy": 0.6525,
+        "ordinal_mae": 0.36,
+        "two_step_rate": 0.0125
+      },
+      "residual": {
+        "mae_db": 6.6278,
+        "rmse_db": 8.3958,
+        "accuracy": 0.5,
+        "ordinal_mae": 0.5275,
+        "two_step_rate": 0.0275
+      },
+      "zero": {
+        "mae_db": 6.681,
+        "rmse_db": 8.4487,
+        "accuracy": 0.4825,
+        "ordinal_mae": 0.555,
+        "two_step_rate": 0.0375
+      }
+    },
+    "5": {
+      "idw": {
+        "mae_db": 6.128,
+        "rmse_db": 7.8477,
+        "accuracy": 0.5056,
+        "ordinal_mae": 0.5305,
+        "two_step_rate": 0.0361
+      },
+      "path_loss": {
+        "mae_db": 5.9702,
+        "rmse_db": 7.1515,
+        "accuracy": 0.525,
+        "ordinal_mae": 0.4972,
+        "two_step_rate": 0.0222
+      },
+      "path_residual": {
+        "mae_db": 4.5836,
+        "rmse_db": 5.8442,
+        "accuracy": 0.6861,
+        "ordinal_mae": 0.3222,
+        "two_step_rate": 0.0083
+      },
+      "residual": {
+        "mae_db": 5.984,
+        "rmse_db": 7.6698,
+        "accuracy": 0.5472,
+        "ordinal_mae": 0.4833,
+        "two_step_rate": 0.0306
+      },
+      "zero": {
+        "mae_db": 6.128,
+        "rmse_db": 7.8477,
+        "accuracy": 0.5056,
+        "ordinal_mae": 0.5305,
+        "two_step_rate": 0.0361
+      }
+    },
+    "8": {
+      "idw": {
+        "mae_db": 5.4767,
+        "rmse_db": 7.214,
+        "accuracy": 0.56,
+        "ordinal_mae": 0.47,
+        "two_step_rate": 0.03
+      },
+      "path_loss": {
+        "mae_db": 5.6237,
+        "rmse_db": 6.8107,
+        "accuracy": 0.56,
+        "ordinal_mae": 0.4667,
+        "two_step_rate": 0.0267
+      },
+      "path_residual": {
+        "mae_db": 4.4335,
+        "rmse_db": 5.6427,
+        "accuracy": 0.71,
+        "ordinal_mae": 0.29,
+        "two_step_rate": 0.0
+      },
+      "residual": {
+        "mae_db": 5.3782,
+        "rmse_db": 7.034,
+        "accuracy": 0.6033,
+        "ordinal_mae": 0.4133,
+        "two_step_rate": 0.0167
+      },
+      "zero": {
+        "mae_db": 5.4767,
+        "rmse_db": 7.214,
+        "accuracy": 0.56,
+        "ordinal_mae": 0.47,
+        "two_step_rate": 0.03
+      }
+    }
+  }
+}
