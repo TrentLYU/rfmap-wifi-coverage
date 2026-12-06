@@ -65,7 +65,7 @@
 
 - 公网 Beta：https://trentlyu.github.io/rfmap-wifi-coverage/beta/
 - 小程序 ZIP：https://trentlyu.github.io/rfmap-wifi-coverage/beta/downloads/wifimap-miniprogram.zip
-- 9 项 Node 模型对照测试通过；小程序与网页的 24×24 示例网格逐格一致。
+- 11 项 Node 模型对照测试通过；小程序与网页的 24×24 示例网格逐格一致。
 - 当前交付是**可导入源码，不是已上架小程序**。真机预览、上传、审核和发布需要你的微信 AppID 与微信公众平台账号。
 
 ---

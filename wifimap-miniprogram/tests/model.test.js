@@ -15,6 +15,8 @@ function closeArray(actual, expected, tolerance = 1e-9) {
 }
 
 check('五档阈值与网页一致', () => assert.deepStrictEqual(mini.THRESHOLDS, web.THRESHOLDS));
+check('标准模型常数与最终 JSON 完全一致', () => assert.deepStrictEqual(STANDARD_MODEL, require('../../outputs/rfmap-next/standard_model.json')));
+check('示例几何和测点与最终 JSON 完全一致', () => assert.deepStrictEqual(SAMPLE, require('../../wifimap-next/sample_project.json')));
 check('常见家具类型完整', () => ['cabinet', 'bed', 'sofa', 'chair', 'toilet', 'fridge', 'wardrobe'].forEach(k => assert.ok(mini.FURNITURE[k])));
 check('标准版不读取 RSSI 校准', () => {
   const changed = JSON.parse(JSON.stringify(SAMPLE));

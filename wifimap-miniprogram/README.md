@@ -45,7 +45,7 @@ node --check wifimap-miniprogram/pages/index/index.js
 unzip -t outputs/rfmap-next/wifimap-miniprogram.zip
 ```
 
-构建器会同步网页 `model.js`、校验 JSON、运行 9 项 Node 对照测试、生成 SHA-256 和 ZIP。结果见 `outputs/rfmap-next/miniprogram-checks.json`。
+构建器会同步网页 `model.js`、最终标准模型和真实示例 JSON，校验配置并运行 11 项 Node 对照测试，再生成 SHA-256 和 ZIP。结果见 `outputs/rfmap-next/miniprogram-checks.json`。
 
 ## 上架步骤
 

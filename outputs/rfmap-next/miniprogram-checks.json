@@ -1,10 +1,18 @@
 {
   "schema": "wifimap-miniprogram-checks-v1",
   "passed": true,
-  "count": 9,
+  "count": 11,
   "checks": [
     {
       "name": "五档阈值与网页一致",
+      "passed": true
+    },
+    {
+      "name": "标准模型常数与最终 JSON 完全一致",
+      "passed": true
+    },
+    {
+      "name": "示例几何和测点与最终 JSON 完全一致",
       "passed": true
     },
     {

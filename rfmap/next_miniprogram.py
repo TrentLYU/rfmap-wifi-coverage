@@ -16,6 +16,12 @@ def main():
     model_source = (ROOT / "wifimap-next/model.js").read_text(encoding="utf-8")
     header = "// 自动同步自 wifimap-next/model.js；请勿单独修改本文件。\n"
     (MINI / "utils/model.js").write_text(header + model_source, encoding="utf-8")
+    standard = json.loads((OUT / "standard_model.json").read_text(encoding="utf-8"))
+    sample = json.loads((ROOT / "wifimap-next/sample_project.json").read_text(encoding="utf-8"))
+    sample_js = ("// 自动同步最终标准模型与真实 L 形示例；请勿单独修改。\nconst STANDARD_MODEL = "
+                 + json.dumps(standard, ensure_ascii=False, indent=2) + ";\n\nconst SAMPLE = "
+                 + json.dumps(sample, ensure_ascii=False, indent=2) + ";\n\nmodule.exports = {STANDARD_MODEL, SAMPLE};\n")
+    (MINI / "utils/sample.js").write_text(sample_js, encoding="utf-8")
     for path in MINI.rglob("*.json"):
         json.loads(path.read_text(encoding="utf-8"))
     result = subprocess.run(["node", "tests/model.test.js"], cwd=MINI, text=True,
